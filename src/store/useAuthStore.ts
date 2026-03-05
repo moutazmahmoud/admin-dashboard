@@ -3,14 +3,16 @@ import { persist } from "zustand/middleware";
 import { supabase } from "@/supabase/supabase";
 import { AuthUser } from "@/types/AuthUser";
 
-
-
 type AuthState = {
   user: AuthUser | null;
   loading: boolean;
   error: string | null;
   isAuthResolved: boolean;
-  register: (email: string, password: string, displayName: string) => Promise<void>;
+  register: (
+    email: string,
+    password: string,
+    displayName: string,
+  ) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   setUser: (user: AuthUser | null) => void;
@@ -49,7 +51,10 @@ export const useAuthStore = create<AuthState>()(
       login: async (email, password) => {
         try {
           set({ loading: true, error: null });
-          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password,
+          });
           if (error) throw error;
 
           if (data.user) {
@@ -80,14 +85,14 @@ export const useAuthStore = create<AuthState>()(
       },
 
       initAuthListener: () => {
-        supabase.auth.onAuthStateChange((event, session) => {
+        supabase.auth.onAuthStateChange((_event, session) => {
           const u = session?.user;
           if (u) {
             const { id, email, user_metadata } = u;
             set({
               user: {
                 id,
-                email : email ?? null,
+                email: email ?? null,
                 displayName: user_metadata?.display_name,
                 avatarUrl: user_metadata?.avatar_url,
               },
@@ -104,6 +109,6 @@ export const useAuthStore = create<AuthState>()(
       partialize: (state) => ({
         user: state.user, // persist only user info
       }),
-    }
-  )
+    },
+  ),
 );

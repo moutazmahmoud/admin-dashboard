@@ -29,7 +29,7 @@ export default function ProfileModal({ onClose }: Props) {
   const handleSave = async () => {
     try {
       setLoading(true);
-      const updated = await updateProfile({
+      await updateProfile({
         displayName,
         avatarFile: avatarFile || undefined,
       });

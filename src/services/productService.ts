@@ -1,4 +1,4 @@
-export const addProduct = async (productData: any, imageFile: File | null) => {
+export const addProduct = async (productData: any, _imageFile: File | null) => {
   try {
     console.log("Adding product with data:", productData);
   } catch (error) {

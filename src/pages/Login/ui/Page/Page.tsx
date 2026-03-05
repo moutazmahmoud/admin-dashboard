@@ -1,4 +1,3 @@
-
 import { useAuthStore } from "@/store/useAuthStore";
 import { useState } from "react";
 import InputField from "@/components/Input";
@@ -6,7 +5,6 @@ import AuthModal from "@/components/AuthModal";
 import { Link, useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/PageWrapper";
 import { loginUser } from "@/services/authService";
-import { AuthUser } from "@supabase/supabase-js";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

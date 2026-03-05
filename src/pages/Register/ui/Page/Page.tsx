@@ -1,5 +1,3 @@
-import { updateProfile } from "firebase/auth";
-
 import { useAuthStore } from "@/store/useAuthStore";
 import { useState } from "react";
 import InputField from "@/components/Input";
@@ -7,13 +5,11 @@ import AuthModal from "@/components/AuthModal";
 import CheckboxWithLabel from "@/components/Checkbox";
 import { Link, useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/PageWrapper";
-import { registerUser } from "@/services/authService";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Register() {
-  const setUser = useAuthStore((state) => state.setUser);
-  const { user, register } = useAuthStore();
+  const { register } = useAuthStore();
   const [email, setEmail] = useState("");
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
