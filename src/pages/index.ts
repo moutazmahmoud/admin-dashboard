@@ -7,6 +7,7 @@ import { Register } from "./Register";
 import { Login } from "./Login";
 import { ForgotPassword } from "./ForgotPassword";
 import { ProductsStock } from "./ProductStock";
+import { UpdatePassword } from "./UpdatePassword";
 
 export {
   Home,
@@ -18,4 +19,5 @@ export {
   Login,
   ForgotPassword,
   ProductsStock,
+  UpdatePassword,
 };

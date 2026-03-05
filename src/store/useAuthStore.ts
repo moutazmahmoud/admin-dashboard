@@ -1,30 +1,19 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import {
-  User,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  createUserWithEmailAndPassword,
-  updateProfile,
-} from "firebase/auth";
-import { auth } from "@/firebase/firebase";
+import { supabase } from "@/supabase/supabase";
+import { AuthUser } from "@/types/AuthUser";
 
-type AuthUser = Pick<User, "uid" | "email" | "displayName" | "photoURL">;
+
 
 type AuthState = {
   user: AuthUser | null;
   loading: boolean;
   error: string | null;
   isAuthResolved: boolean;
-  register: (
-    email: string,
-    password: string,
-    displayName: string,
-  ) => Promise<void>;
+  register: (email: string, password: string, displayName: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
-  setUser: (user: User | null) => void;
+  setUser: (user: AuthUser | null) => void;
   initAuthListener: () => void;
 };
 
@@ -39,13 +28,17 @@ export const useAuthStore = create<AuthState>()(
       register: async (email, password, displayName) => {
         try {
           set({ loading: true, error: null });
-          const result = await createUserWithEmailAndPassword(
-            auth,
+          const { data, error } = await supabase.auth.signUp({
             email,
             password,
-          );
-          await updateProfile(result.user, { displayName });
-          set({ user: { ...result.user, displayName } });
+            options: { data: { display_name: displayName } },
+          });
+          if (error) throw error;
+
+          if (data.user) {
+            const { id, email } = data.user;
+            set({ user: { id, email: email ?? null, displayName } });
+          }
         } catch (err: any) {
           set({ error: err.message });
         } finally {
@@ -56,7 +49,20 @@ export const useAuthStore = create<AuthState>()(
       login: async (email, password) => {
         try {
           set({ loading: true, error: null });
-          await signInWithEmailAndPassword(auth, email, password);
+          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+
+          if (data.user) {
+            const { id, email, user_metadata } = data.user;
+            set({
+              user: {
+                id,
+                email: email ?? null,
+                displayName: user_metadata?.display_name,
+                avatarUrl: user_metadata?.avatar_url,
+              },
+            });
+          }
         } catch (err: any) {
           set({ error: err.message });
         } finally {
@@ -65,19 +71,30 @@ export const useAuthStore = create<AuthState>()(
       },
 
       logout: async () => {
-        await signOut(auth);
+        await supabase.auth.signOut();
         set({ user: null });
       },
 
       setUser: (user) => {
-        if (!user) return set({ user: null });
-        const { uid, email, displayName, photoURL } = user;
-        set({ user: { uid, email, displayName, photoURL } });
+        set({ user });
       },
 
       initAuthListener: () => {
-        onAuthStateChanged(auth, (user) => {
-          useAuthStore.getState().setUser(user);
+        supabase.auth.onAuthStateChange((event, session) => {
+          const u = session?.user;
+          if (u) {
+            const { id, email, user_metadata } = u;
+            set({
+              user: {
+                id,
+                email : email ?? null,
+                displayName: user_metadata?.display_name,
+                avatarUrl: user_metadata?.avatar_url,
+              },
+            });
+          } else {
+            set({ user: null });
+          }
           set({ isAuthResolved: true });
         });
       },
@@ -85,8 +102,8 @@ export const useAuthStore = create<AuthState>()(
     {
       name: "auth-storage",
       partialize: (state) => ({
-        user: state.user, // persist only necessary fields
+        user: state.user, // persist only user info
       }),
-    },
-  ),
+    }
+  )
 );

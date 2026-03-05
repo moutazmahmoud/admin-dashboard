@@ -1,5 +1,4 @@
-import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "@/firebase/firebase";
+import { supabase } from "@/supabase/supabase";
 import { useState } from "react";
 import InputField from "@/components/Input";
 import AuthModal from "@/components/AuthModal";
@@ -22,7 +21,12 @@ export default function ForgotPassword() {
     setLoading(true);
 
     try {
-      await sendPasswordResetEmail(auth, email);
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + "/auth/update-password", // optional redirect URL after reset
+      });
+
+      if (error) throw error;
+
       setMessage("Password reset email sent successfully.");
     } catch (err: any) {
       setError(err.message || "Failed to send reset email.");

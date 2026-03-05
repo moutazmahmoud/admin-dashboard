@@ -1,63 +1,95 @@
-# TypeScript React Tailwind Vite Template
+# Admin Dashboard — React + TypeScript + Tailwind + Vite ✅
 
-This template provides a starting point for creating React projects with TypeScript, Tailwind CSS, and Vite.
+A feature-rich admin dashboard built with **React**, **TypeScript**, **Tailwind CSS** and **Vite**. The project uses **Supabase** for authentication/data and lightweight local stores for state management.
 
-## Overview
+---
 
-This template allows you to quickly set up a React project with TypeScript, Tailwind CSS, and Vite. It provides a modern development environment with features such as hot module replacement and fast refresh, making it easy to develop and customize your React applications.
+## Technologies
 
-## Features
+- React + TypeScript
+- Vite
+- Tailwind CSS
+- Supabase (auth + data)
+- Lightweight local stores (Zustand-style)
+- Vanilla CSS for some components
 
-- TypeScript: Develop with confidence using static type-checking and improved tooling.
+---
 
-- React: Build dynamic user interfaces with the popular React library.
+## Working features
 
-- Tailwind CSS: Easily style and customize your components using the utility-first approach of Tailwind CSS.
+- **Authentication**: Sign up, sign in, forgot password and protected routes (Supabase-backed).
+- **Dashboard layout**: Responsive Sidebar, Topbar, PageWrapper and layouts for authenticated and auth pages.
+- **Product management**: Product grid, product cards, product details, add/edit product modal, rating component and banner slider.
+- **Orders & Inventory**: Order lists and Product stock pages (UI implemented).
+- **Todos**: CRUD UI with local API, typed store and components (composer, list, item).
+- **Favorites & Profile**: Favorites page, Profile dropdown and Profile modal.
+- **Global modal & notifications**: Reusable global modal system and notifications UI.
+- **Reusable UI system**: Button, Input, Checkbox, Select, Searchbar, Nav items and more.
 
-- Vite: Enjoy fast development and instant hot module replacement with Vite's lightning-fast dev server.
+---
 
-## Installation
+## Quick start
 
-To create a new project using this template, follow these steps:
+1. Install dependencies:
 
-1. Ensure that you have Node.js installed on your machine.
-2. Open a terminal and navigate to the directory where you want to create your project.
-3. Run the following command to create a new project using the template:
-
-```bash
-npx create-vite@latest --template typescript-react-tailwind-vite my-project
-```
-
-Replace my-project with the desired name for your project.
-
-4. Once the command completes, navigate into the project directory:
-
-```bash
-cd my-project
-```
-
-5. Install the dependencies:
-
-```bash
+```powershell
 npm install
 ```
 
-## Usage
+2. Add environment variables (create a `.env` file in the project root):
 
-To start the development server and run the project, use the following command:
+- `VITE_SUPABASE_URL` — your Supabase project URL
+- `VITE_SUPABASE_ANON_KEY` — your Supabase anon key
 
-```bash
+3. Run the dev server:
+
+```powershell
 npm run dev
 ```
 
-This will start the development server and open your project in the browser. Any changes you make to the source code will be automatically reflected in the browser.
+4. Build for production:
 
-## Building for Production
-
-To build the project for production, use the following command:
-
-```bash
+```powershell
 npm run build
 ```
 
-This will create an optimized build of your project in the dist directory.
+5. Preview production build:
+
+```powershell
+npm run preview
+```
+
+---
+
+## Project layout (high level)
+
+- `src/components` — Reusable UI components (Button, Input, Modals, Sidebar, Topbar)
+- `src/pages` — Feature pages (Products, Orders, Todos, Auth, etc.)
+- `src/layouts` — Auth and Dashboard layouts
+- `src/services` — API service layer
+- `src/store` — Local stores (auth, todos, modals, favorites)
+- `src/supabase` — Supabase client initialization
+- `src/types` — Domain types
+
+---
+
+## Notes & TODOs ⚠️
+
+- **Testing:** No automated tests included yet — add Jest + React Testing Library for unit/integration tests.
+- **Linting & CI:** Add ESLint + Prettier and configure a CI workflow (GitHub Actions) for quality checks.
+- **Accessibility:** Audit components for ARIA attributes and keyboard navigation improvements.
+- **Performance:** Add route-based code-splitting (React.lazy + Suspense) and virtualize long lists where needed.
+- **Secrets:** Ensure keys & secrets are stored in environment variables and not committed.
+
+---
+
+## Suggested CV bullets
+
+- Implemented Supabase authentication and protected routes in a React + TypeScript admin dashboard.
+- Built a modular dashboard layout with reusable UI components, global modal architecture, and product management UI (listing, details, add/edit).
+- Developed Todos CRUD feature with a typed local store and mock data utilities for development.
+
+---
+
+Contributions, issues, or questions are welcome — open a PR or issue.
+

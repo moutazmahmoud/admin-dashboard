@@ -10,6 +10,7 @@ import {
   Login,
   ForgotPassword,
   ProductsStock,
+  UpdatePassword,
 } from "./pages";
 import DashboardLayout from "./layouts/DashboardLayout";
 import AuthLayout from "./layouts/AuthLayout";
@@ -67,7 +68,6 @@ const App: FC = () => {
                   <Route path="product-stock" element={<ProductsStock />} />
                   <Route path="todos" element={<Todos />} />
                   <Route path="*" element={<NoMatch />} />
-                  
                 </Route>
               </Route>
 
@@ -76,6 +76,7 @@ const App: FC = () => {
                 <Route path="register" element={<Register />} />
                 <Route path="login" element={<Login />} />
                 <Route path="forgot-password" element={<ForgotPassword />} />
+                <Route path="update-password" element={<UpdatePassword />} />
               </Route>
             </Routes>
           </AnimatePresence>

@@ -13,6 +13,7 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Register() {
   const setUser = useAuthStore((state) => state.setUser);
+  const { user, register } = useAuthStore();
   const [email, setEmail] = useState("");
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
@@ -58,12 +59,8 @@ export default function Register() {
     }
     setLoading(true);
     try {
-      const result = await registerUser(email, password);
-
-      await updateProfile(result.user, {
-        displayName: userName,
-      });
-      setUser({ ...result.user, displayName: userName });
+      const result = await register(email, password, userName);
+      // setUser({ ...result.user, displayName: userName });
 
       navigate("/");
 

@@ -1,108 +1,121 @@
-import { useState } from "react";
-import { auth } from "@/firebase/firebase";
-import { updateProfile, updatePassword } from "firebase/auth";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { storage } from "@/firebase/firebase";
+import { useState, useEffect, useRef } from "react";
+import { updateProfile, updatePassword } from "@/supabase/supabase";
+import { useAuthStore } from "@/store/useAuthStore";
+import ProfileImg from "@/assets/images/empty-avatar.jpg";
 
 type Props = {
-  isOpen: boolean;
   onClose: () => void;
 };
 
-export default function ProfileModal({ isOpen, onClose }: Props) {
-  const user = auth.currentUser;
-
+export default function ProfileModal({ onClose }: Props) {
+  const user = useAuthStore((state) => state.user);
+  const [loading, setLoading] = useState(false);
   const [displayName, setDisplayName] = useState(user?.displayName || "");
   const [password, setPassword] = useState("");
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(
+    user?.avatarUrl || null,
+  );
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  if (!isOpen || !user) return null;
+  useEffect(() => {
+    if (avatarFile) {
+      const url = URL.createObjectURL(avatarFile);
+      setPreviewUrl(url);
+      return () => URL.revokeObjectURL(url);
+    }
+  }, [avatarFile]);
 
   const handleSave = async () => {
     try {
       setLoading(true);
-      let photoURL = user.photoURL;
-
-      // upload image
-      if (imageFile) {
-        const imageRef = ref(storage, `profiles/${user.uid}`);
-        await uploadBytes(imageRef, imageFile);
-        photoURL = await getDownloadURL(imageRef);
-      }
-
-      // update auth profile
-      await updateProfile(user, {
+      const updated = await updateProfile({
         displayName,
-        photoURL,
+        avatarFile: avatarFile || undefined,
       });
 
-      // update password
-      if (password.length >= 6) {
-        await updatePassword(user, password);
-      }
+      if (password) await updatePassword(password);
 
+      alert("Profile updated!");
       onClose();
-    } catch (err) {
-      console.error(err);
-      alert("Update failed");
+    } catch (err: any) {
+      alert(err.message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6">
-        <h2 className="mb-4 text-xl font-semibold">Edit Profile</h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
+        <h2 className="mb-6 text-2xl font-bold text-gray-800">Edit Profile</h2>
 
-        {/* Profile image */}
-        <div className="mb-4 flex items-center gap-4">
-          <img
-            src={user.photoURL || "/avatar.png"}
-            className="h-16 w-16 rounded-full object-cover"
-          />
+        <div className="mb-8 flex flex-col items-center gap-4">
+          <div className="group relative">
+            <img
+              src={previewUrl || ProfileImg}
+              className="h-24 w-24 rounded-full border-4 border-gray-100 object-cover shadow-md"
+            />
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 transition-opacity group-hover:opacity-100"
+            >
+              <span className="text-sm font-medium text-white">Change</span>
+            </button>
+          </div>
           <input
+            ref={fileInputRef}
             type="file"
             accept="image/*"
-            onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+            onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
+            className="hidden"
           />
+          <p className="text-xs text-gray-400">
+            Allowed JPG, GIF or PNG. Max size of 800K
+          </p>
         </div>
 
-        {/* Display name */}
-        <div className="mb-3">
-          <label className="text-sm">Username</label>
-          <input
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            className="mt-1 w-full rounded-lg border px-3 py-2"
-          />
+        <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-semibold text-gray-700">
+              Display Name
+            </label>
+            <input
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-gray-200 px-4 py-2.5 outline-none transition-all focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              placeholder="Your name"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700">
+              New Password
+            </label>
+            <input
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-gray-200 px-4 py-2.5 outline-none transition-all focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            />
+            <p className="mt-1 text-xs text-gray-400">
+              Leave empty to keep current password
+            </p>
+          </div>
         </div>
 
-        {/* Password */}
-        <div className="mb-4">
-          <label className="text-sm">New Password</label>
-          <input
-            type="password"
-            placeholder="Leave empty to keep"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-lg border px-3 py-2"
-          />
-        </div>
-
-        {/* Actions */}
-        <div className="flex justify-end gap-3">
+        <div className="mt-8 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="rounded-lg px-4 py-2 text-gray-600"
+            className="rounded-xl px-6 py-2.5 font-semibold text-gray-600 transition-colors hover:bg-gray-100"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={loading}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-white"
+            className="flex min-w-[100px] items-center justify-center rounded-xl bg-blue-600 px-6 py-2.5 font-semibold text-white transition-all hover:bg-blue-700 disabled:opacity-50"
           >
             {loading ? "Saving..." : "Save"}
           </button>

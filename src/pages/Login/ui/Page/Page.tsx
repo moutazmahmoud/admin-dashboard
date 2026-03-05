@@ -6,6 +6,7 @@ import AuthModal from "@/components/AuthModal";
 import { Link, useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/PageWrapper";
 import { loginUser } from "@/services/authService";
+import { AuthUser } from "@supabase/supabase-js";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -42,7 +43,8 @@ export default function Login() {
     setLoading(true);
     try {
       const result = await loginUser(email, password);
-      setUser(result.user);
+      setUser(result);
+      console.log("result:", result.id);
       navigate("/"); // redirect to dashboard
     } catch (err: any) {
       setGeneralError(err.message || "Login error");

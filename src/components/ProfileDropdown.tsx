@@ -9,17 +9,23 @@ interface ProfileDropdownProps {
 const ProfileDropdown = ({ onOpenProfileModal }: ProfileDropdownProps) => {
   const user = useAuthStore((state) => state.user);
   return (
-    <div className="dropdown-end dropdown flex items-center gap-4" onClick={onOpenProfileModal}>
-      <div className="h-11 w-11 overflow-hidden rounded-full">
-        <img src={ProfileImg} alt="User avatar" />
-
+    <div
+      className="dropdown-end dropdown flex cursor-pointer items-center gap-4"
+      onClick={onOpenProfileModal}
+    >
+      <div className="h-11 w-11 overflow-hidden rounded-full border border-gray-200">
+        <img
+          src={user?.avatarUrl || ProfileImg}
+          alt="User avatar"
+          className="h-full w-full object-cover"
+        />
       </div>
       <div className="flex flex-col">
-        {user && <span className="font-bold text-sm">{user.displayName}</span>}
-        <span className="font-semibold text-xs">Admin</span>
+        {user && <span className="text-sm font-bold">{user.displayName}</span>}
+        <span className="text-xs font-semibold">Admin</span>
       </div>
 
-      <button className="btn h-6 w-6 p-0 rounded-full min-h-6">
+      <button className="min-h-6 btn h-6 w-6 rounded-full p-0">
         <ChevronDown className="relative h-4 w-4" />
       </button>
       <ul

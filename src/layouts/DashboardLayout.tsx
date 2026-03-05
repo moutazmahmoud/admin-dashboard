@@ -28,10 +28,9 @@ const DashboardLayout = ({ user }: DashboardLayoutProps) => {
         >
           <Outlet />
         </div>
-        <ProfileModal
-          isOpen={isProfileModalOpen}
-          onClose={() => setIsProfileModalOpen(false)}
-        />
+        {isProfileModalOpen && (
+          <ProfileModal onClose={() => setIsProfileModalOpen(false)} />
+        )}
       </div>
     </div>
   );

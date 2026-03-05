@@ -6,6 +6,7 @@ type Props = {
   onToggle: (id: string, completed: boolean) => void;
   onRemove: (id: string) => void;
   onUpdateText: (id: string, text: string) => void;
+  
 };
 
 export default function TodoList({ items, onToggle, onRemove, onUpdateText }: Props) {
@@ -22,6 +23,7 @@ export default function TodoList({ items, onToggle, onRemove, onUpdateText }: Pr
           onToggle={onToggle}
           onRemove={onRemove}
           onUpdateText={onUpdateText}
+          
         />
       ))}
     </ul>

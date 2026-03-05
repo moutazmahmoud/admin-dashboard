@@ -32,7 +32,7 @@ export const useTodosStore = create<TodosState>((set) => ({
     set({ loading: true });
 
     const unsub = subscribeToMyTodos(
-      user.uid,
+      user.id,
       (data) => set({ todos: data, loading: false }),
       (err) => {
         console.error("Todos subscription error:", err);
