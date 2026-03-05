@@ -9,10 +9,7 @@ interface ProfileDropdownProps {
 const ProfileDropdown = ({ onOpenProfileModal }: ProfileDropdownProps) => {
   const user = useAuthStore((state) => state.user);
   return (
-    <div
-      className="dropdown-end dropdown flex cursor-pointer items-center gap-4"
-      onClick={onOpenProfileModal}
-    >
+    <div className="dropdown-end dropdown flex cursor-pointer items-center gap-4">
       <div className="h-11 w-11 overflow-hidden rounded-full border border-gray-200">
         <img
           src={user?.avatarUrl || ProfileImg}
@@ -33,7 +30,7 @@ const ProfileDropdown = ({ onOpenProfileModal }: ProfileDropdownProps) => {
         className="dropdown-content menu rounded-box menu-sm z-[1] mt-48 w-52 bg-base-100 p-2 shadow"
       >
         <li>
-          <a>Profile</a>
+          <a onClick={onOpenProfileModal}>Profile</a>
         </li>
         <li>
           <a>Settings</a>
