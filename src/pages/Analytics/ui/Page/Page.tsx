@@ -25,6 +25,7 @@ import {
   generateKPIs,
 } from "../../data/analyticsData";
 import PageWrapper from "@/components/PageWrapper";
+import { useTranslation } from "react-i18next";
 
 ChartJS.register(
   CategoryScale,
@@ -39,6 +40,7 @@ ChartJS.register(
 );
 
 const Analytics: React.FC = () => {
+  const { t } = useTranslation();
   const [filter, setFilter] = useState<"today" | "week" | "month" | "year">(
     "week",
   );
@@ -51,7 +53,7 @@ const Analytics: React.FC = () => {
 
   return (
     <PageWrapper>
-      <div className="min-h-screen space-y-6 user-select-none cursor-default">
+      <div className="user-select-none min-h-screen cursor-default space-y-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
             <DateFilter filter={filter} setFilter={setFilter} />
@@ -120,34 +122,29 @@ const Analytics: React.FC = () => {
 
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="col-span-2 rounded-xl bg-white p-4 shadow">
-            <h3 className="mb-2 font-semibold">Smart Insights</h3>
+            <h3 className="mb-2 font-semibold">
+              {t("analytics.smartInsights")}
+            </h3>
             <ul className="space-y-2 text-sm text-gray-600">
-              <li>
-                • Peak sales hour is <strong>7 PM</strong> — consider extending
-                promotions.
-              </li>
-              <li>
-                • Latte sales increased by <strong>12%</strong> vs last week.
-              </li>
-              <li>
-                • Cancellation rate rose by <strong>+6%</strong> today.
-              </li>
+              <li>• {t("analytics.insight1")}</li>
+              <li>• {t("analytics.insight2")}</li>
+              <li>• {t("analytics.insight3")}</li>
             </ul>
           </div>
 
           <div className="rounded-xl bg-white p-4 shadow">
-            <h3 className="mb-2 font-semibold">Top Items</h3>
+            <h3 className="mb-2 font-semibold">{t("analytics.topItems")}</h3>
             <ol className="list-inside list-decimal space-y-1 text-sm text-gray-700">
-              <li>Iphone 14 — 320 sold</li>
-              <li>Iphone 14 Pro — 285 sold</li>
-              <li>MacBook Pro — 210 sold</li>
-              <li>MacBook Air — 190 sold</li>
-              <li>iPad Pro — 150 sold</li>
-              <li>iPad Air — 140 sold</li>
-              <li>MacBook — 130 sold</li>
-              <li>AirPods Pro — 120 sold</li>
-              <li>AirPods Max — 110 sold</li>
-              <li>Apple Watch — 100 sold</li>
+              <li>Iphone 14 — 320 {t("analytics.sold")}</li>
+              <li>Iphone 14 Pro — 285 {t("analytics.sold")}</li>
+              <li>MacBook Pro — 210 {t("analytics.sold")}</li>
+              <li>MacBook Air — 190 {t("analytics.sold")}</li>
+              <li>iPad Pro — 150 {t("analytics.sold")}</li>
+              <li>iPad Air — 140 {t("analytics.sold")}</li>
+              <li>MacBook — 130 {t("analytics.sold")}</li>
+              <li>AirPods Pro — 120 {t("analytics.sold")}</li>
+              <li>AirPods Max — 110 {t("analytics.sold")}</li>
+              <li>Apple Watch — 100 {t("analytics.sold")}</li>
             </ol>
           </div>
         </div>

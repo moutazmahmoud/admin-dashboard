@@ -1,6 +1,9 @@
 import NotificationIcon from "@/assets/icons/notification.svg?react";
+import { useTranslation } from "react-i18next";
 
 const NotificationsButton = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="dropdown-end dropdown">
       <button tabIndex={0} className="btn-ghost btn-circle btn">
@@ -11,10 +14,10 @@ const NotificationsButton = () => {
         className="dropdown-content menu rounded-box z-[1] w-52 bg-base-100 p-2 shadow"
       >
         <li>
-          <a>New user registered</a>
+          <a>{t("notifications.newUser")}</a>
         </li>
         <li>
-          <a>System update available</a>
+          <a>{t("notifications.systemUpdate")}</a>
         </li>
       </ul>
     </div>

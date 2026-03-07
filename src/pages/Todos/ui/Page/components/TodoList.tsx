@@ -1,17 +1,23 @@
 import TodoItem from "./TodoItem";
 import type { Todo } from "@/types/todo";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   items: Todo[];
   onToggle: (id: string, completed: boolean) => void;
   onRemove: (id: string) => void;
   onUpdateText: (id: string, text: string) => void;
-  
 };
 
-export default function TodoList({ items, onToggle, onRemove, onUpdateText }: Props) {
+export default function TodoList({
+  items,
+  onToggle,
+  onRemove,
+  onUpdateText,
+}: Props) {
+  const { t } = useTranslation();
   if (!items.length) {
-    return <div className="text-gray-500">No todos yet.</div>;
+    return <div className="text-gray-500">{t("todos.empty")}</div>;
   }
 
   return (
@@ -23,7 +29,6 @@ export default function TodoList({ items, onToggle, onRemove, onUpdateText }: Pr
           onToggle={onToggle}
           onRemove={onRemove}
           onUpdateText={onUpdateText}
-          
         />
       ))}
     </ul>

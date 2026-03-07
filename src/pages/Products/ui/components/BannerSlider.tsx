@@ -1,34 +1,13 @@
 import "./Slider.css";
 import Slider from "./Slider";
-
-const slides = [
-  {
-    date: "September 12-22",
-    title: "Enjoy Free Home Delivery This Summer",
-    desc: "Designer Dresses - Pick from trendy Designer Dress.",
-    cta: "Get Started",
-  },
-  {
-    date: "October 1-10",
-    title: "Exclusive Autumn Sale",
-    desc: "Up to 40% off on seasonal essentials — limited-time only.",
-    cta: "Shop Now",
-  },
-  {
-    date: "November 15-25",
-    title: "Black Friday Mega Deals",
-    desc: "Unbeatable discounts on electronics, fashion, and more.",
-    cta: "Explore Deals",
-  },
-  {
-    date: "December 1-10",
-    title: "Holiday Gift Guide",
-    desc: "Find the perfect gifts for everyone on your list.",
-    cta: "Browse Gifts",
-  },
-];
+import { useTranslation } from "react-i18next";
 
 export default function BannerSlider() {
+  const { t } = useTranslation();
+
+  // Cast the returned object to the expected array format
+  const sliderObj = t("slider", { returnObjects: true }) as Record<string, any>;
+  const slides = Object.values(sliderObj);
   return (
     <Slider
       slides={slides}

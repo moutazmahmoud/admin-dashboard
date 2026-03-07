@@ -8,11 +8,11 @@ import OrderListsIcon from "@/assets/icons/order-list.svg?react";
 import TodosIcon from "@/assets/icons/todo.svg?react";
 
 export const navItems = [
-  { to: "/", label: "Dashboard", Icon: DashboardIcon },
-  { to: "/products", label: "Products", Icon: ProductsIcon },
-  { to: "/favorites", label: "Favorites", Icon: FavoritesIcon },
-  { to: "/analytics", label: "Analytics", Icon: AnalyticsIcon },
-  { to: "/order-lists", label: "Order Lists", Icon: OrderListsIcon },
-  { to: "/product-stock", label: "Product Stock", Icon: ProductStockIcon },
-  { to: "/todos", label: "Todos", Icon: TodosIcon },
+  { to: "/", label: "Dashboard", translationKey: "dashboard", Icon: DashboardIcon },
+  { to: "/products", label: "Products", translationKey: "products", Icon: ProductsIcon },
+  { to: "/favorites", label: "Favorites", translationKey: "favorites", Icon: FavoritesIcon },
+  { to: "/analytics", label: "Analytics", translationKey: "analytics", Icon: AnalyticsIcon },
+  { to: "/order-lists", label: "Order Lists", translationKey: "orderLists", Icon: OrderListsIcon },
+  { to: "/product-stock", label: "Product Stock", translationKey: "productStock", Icon: ProductStockIcon },
+  { to: "/todos", label: "Todos", translationKey: "todos", Icon: TodosIcon },
 ];

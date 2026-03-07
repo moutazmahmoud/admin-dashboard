@@ -5,10 +5,12 @@ import AuthModal from "@/components/AuthModal";
 import CheckboxWithLabel from "@/components/Checkbox";
 import { Link, useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/PageWrapper";
+import { useTranslation } from "react-i18next";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Register() {
+  const { t } = useTranslation();
   const { register } = useAuthStore();
   const [email, setEmail] = useState("");
   const [userName, setUserName] = useState("");
@@ -31,26 +33,26 @@ export default function Register() {
     if (loading) return;
 
     if (!email || !password || !userName) {
-      return setGeneralError("Please fill in all fields");
+      return setGeneralError(t("auth.errorEmptyFields"));
     }
 
     if (!emailRegex.test(email)) {
       return setErrors((prev) => ({
         ...prev,
-        email: "Please enter a valid email address",
+        email: t("auth.errorInvalidEmail"),
       }));
     }
 
     if (password.length < 6) {
       return setErrors((prev) => ({
         ...prev,
-        password: "Password must be at least 6 characters",
+        password: t("auth.errorShortPassword"),
       }));
     }
     if (!terms) {
       return setErrors((prev) => ({
         ...prev,
-        terms: "You must agree to the terms and conditions",
+        terms: t("auth.errorTerms"),
       }));
     }
     setLoading(true);
@@ -62,7 +64,7 @@ export default function Register() {
 
       console.log("result:", result);
     } catch (err: any) {
-      setGeneralError(err.message || "Registration error");
+      setGeneralError(err.message || t("auth.errorRegister"));
     } finally {
       setLoading(false);
     }
@@ -71,16 +73,16 @@ export default function Register() {
   return (
     <PageWrapper>
       <AuthModal
-        title="Create an Account"
-        description="Create an account to continue"
-        buttonText={loading ? "Loading..." : "Sign Up"}
+        title={t("auth.registerTitle")}
+        description={t("auth.registerDesc")}
+        buttonText={loading ? t("common.loading") : t("auth.registerBtn")}
         onClick={handleRegister}
         buttonDisabled={loading || isFormInvalid}
         bottomChildren={
           <div className="mt-4 flex items-center justify-center">
-            Already have an account?
+            {t("auth.hasAccount")}
             <Link to="/auth/login" className="ml-2 text-blue-600 underline">
-              Login
+              {t("auth.loginLink")}
             </Link>
           </div>
         }
@@ -89,7 +91,7 @@ export default function Register() {
           htmlFor="email"
           className="mb-2 block text-[1.125rem] font-semibold"
         >
-          Email
+          {t("auth.emailLabel")}
         </label>
         <InputField
           type="email"
@@ -100,7 +102,7 @@ export default function Register() {
             setEmail(e.target.value);
             if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
           }}
-          placeholder="Enter your email"
+          placeholder={t("auth.emailPlaceholder")}
           error={errors.email}
           classes="mb-6"
         />
@@ -108,7 +110,7 @@ export default function Register() {
           htmlFor="user-name"
           className="mb-2 block text-[1.125rem] font-semibold"
         >
-          User name
+          {t("auth.userNameLabel")}
         </label>
         <InputField
           type="text"
@@ -120,7 +122,7 @@ export default function Register() {
             if (errors.userName)
               setErrors((prev) => ({ ...prev, userName: "" }));
           }}
-          placeholder="Enter your user name"
+          placeholder={t("auth.userNamePlaceholder")}
           error={errors.userName}
           classes="mb-6"
         />
@@ -129,9 +131,9 @@ export default function Register() {
             htmlFor="password"
             className="block text-[1.125rem] font-semibold"
           >
-            Password
+            {t("auth.passwordLabel")}
           </label>
-          <Link to="/auth/forgot-password">Forgot Password?</Link>
+          <Link to="/auth/forgot-password">{t("auth.forgotPasswordLink")}</Link>
         </div>
         <InputField
           type="password"
@@ -143,14 +145,14 @@ export default function Register() {
             if (errors.password)
               setErrors((prev) => ({ ...prev, password: "" }));
           }}
-          placeholder="Enter password"
+          placeholder={t("auth.passwordPlaceholder")}
           error={errors.password}
           classes="mb-6"
         />
         <CheckboxWithLabel
           checked={terms}
           onChange={() => setTerms(!terms)}
-          label="I agree to the Terms and Conditions"
+          label={t("auth.termsCheck")}
           id="terms-checkbox"
         />
         {errors.terms && (

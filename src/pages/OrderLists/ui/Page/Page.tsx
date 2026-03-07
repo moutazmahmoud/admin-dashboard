@@ -2,6 +2,7 @@ import Calendar from "@/components/Calendar";
 import FilterTag from "@/components/FilterTag";
 import { ChevronDown, Funnel, RotateCcw } from "lucide-react";
 import React, { useState, useMemo, useEffect, RefObject, useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 type Order = {
   id: string;
@@ -23,6 +24,7 @@ const mockOrders: Order[] = Array.from({ length: 55 }).map((_, i) => ({
 }));
 
 const OrdersList: React.FC = () => {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
 
@@ -111,7 +113,7 @@ const OrdersList: React.FC = () => {
 
   return (
     <div className="p-6">
-      <h2 className="mb-4 text-xl font-semibold">Orders</h2>
+      <h2 className="mb-4 text-xl font-semibold">{t("orders.title")}</h2>
 
       {/* 🔍 FILTER BAR */}
       <div className="relative mb-6 flex rounded-lg border-[1px] border-solid border-[#D5D5D5] bg-[#F9F9FB] font-semibold">
@@ -123,10 +125,12 @@ const OrdersList: React.FC = () => {
             {filterModal === "date" && <Calendar />}
             {filterModal === "type" && (
               <div className="">
-                <h2 className="text-lg font-bold">Select Order Type</h2>
-                <div className="flex gap-2 mt-6">
+                <h2 className="text-lg font-bold">
+                  {t("orders.selectOrderType")}
+                </h2>
+                <div className="mt-6 flex gap-2">
                   <FilterTag
-                    label="All"
+                    label={t("orders.all")}
                     value=""
                     selected={filters.type === ""}
                     onSelect={(value) =>
@@ -134,7 +138,7 @@ const OrdersList: React.FC = () => {
                     }
                   />
                   <FilterTag
-                    label="Delivery"
+                    label={t("orders.delivery")}
                     value="Delivery"
                     selected={filters.type === "Delivery"}
                     onSelect={(value) =>
@@ -142,7 +146,7 @@ const OrdersList: React.FC = () => {
                     }
                   />
                   <FilterTag
-                    label="Pickup"
+                    label={t("orders.pickup")}
                     value="Pickup"
                     selected={filters.type === "Pickup"}
                     onSelect={(value) =>
@@ -156,7 +160,7 @@ const OrdersList: React.FC = () => {
             {filterModal === "status" && (
               <div className="flex gap-2">
                 <FilterTag
-                  label="All"
+                  label={t("orders.all")}
                   value=""
                   selected={filters.type === ""}
                   onSelect={(value) =>
@@ -165,7 +169,7 @@ const OrdersList: React.FC = () => {
                 />
 
                 <FilterTag
-                  label="Completed"
+                  label={t("orders.completed")}
                   value="Completed"
                   selected={filters.type === "Completed"}
                   onSelect={(value) =>
@@ -174,7 +178,7 @@ const OrdersList: React.FC = () => {
                 />
 
                 <FilterTag
-                  label="Pending"
+                  label={t("orders.pending")}
                   value="Pending"
                   selected={filters.type === "Pending"}
                   onSelect={(value) =>
@@ -187,7 +191,7 @@ const OrdersList: React.FC = () => {
         )}
         <div className="flex items-center px-6 py-4 font-semibold">
           <Funnel className="mr-2 h-4 w-4" />
-          Filter By
+          {t("orders.filterBy")}
         </div>
         {/* Filter by Date */}
         <span
@@ -201,7 +205,7 @@ const OrdersList: React.FC = () => {
         >
           {/* DATE FILTER */}
           {filters.date && <span className="mr-2">{filters.date}</span>}
-          {!filters.date && <span className="mr-2">Date</span>}
+          {!filters.date && <span className="mr-2">{t("orders.date")}</span>}
           {chevronDown(filterModal === "date")}
         </span>
         {/* Order Type */}
@@ -215,7 +219,7 @@ const OrdersList: React.FC = () => {
               : setFilterModal("type");
           }}
         >
-          Order Type {chevronDown(filterModal === "type")}
+          {t("orders.orderType")} {chevronDown(filterModal === "type")}
         </button>
         {/* Order Status */}
         <button
@@ -227,14 +231,15 @@ const OrdersList: React.FC = () => {
               : setFilterModal("status");
           }}
         >
-          Order Status {chevronDown(filterModal === "status")}
+          {t("orders.orderStatus")} {chevronDown(filterModal === "status")}
         </button>
         {/* Reset Button */}
         <button
           onClick={resetFilters}
           className="flex-1 rounded border-l-[1px] border-solid border-[#D5D5D5] p-4 text-red-500 hover:bg-gray-200"
         >
-          <RotateCcw className="inline-block h-4 w-4" /> Reset Filter
+          <RotateCcw className="inline-block h-4 w-4" />{" "}
+          {t("orders.resetFilter")}
         </button>
       </div>
 
@@ -244,12 +249,12 @@ const OrdersList: React.FC = () => {
           <thead className="bg-[#FCFDFD]">
             <tr>
               {[
-                { key: "id", label: "Order ID" },
-                { key: "customer", label: "Customer" },
-                { key: "amount", label: "Amount" },
-                { key: "type", label: "Type" },
-                { key: "status", label: "Status" },
-                { key: "date", label: "Date" },
+                { key: "id", label: t("orders.orderId") },
+                { key: "customer", label: t("orders.customer") },
+                { key: "amount", label: t("orders.amount") },
+                { key: "type", label: t("orders.type") },
+                { key: "status", label: t("orders.status") },
+                { key: "date", label: t("orders.date") },
               ].map((col) => (
                 <th
                   key={col.key}
@@ -273,8 +278,12 @@ const OrdersList: React.FC = () => {
                 <td className="p-3">{order.id}</td>
                 <td className="p-3">{order.customer}</td>
                 <td className="p-3">${order.amount}</td>
-                <td className="p-3">{order.type}</td>
-                <td className="p-3">{order.status}</td>
+                <td className="p-3">
+                  {t(`orders.${order.type.toLowerCase()}`)}
+                </td>
+                <td className="p-3">
+                  {t(`orders.${order.status.toLowerCase()}`)}
+                </td>
                 <td className="p-3">{order.date}</td>
               </tr>
             ))}
@@ -289,19 +298,17 @@ const OrdersList: React.FC = () => {
           className="rounded border px-3 py-1 disabled:opacity-50"
           onClick={() => setPage(page - 1)}
         >
-          Prev
+          {t("orders.prev")}
         </button>
 
-        <span>
-          Page {page} of {totalPages}
-        </span>
+        <span>{t("orders.pageOf", { page, totalPages })}</span>
 
         <button
           disabled={page === totalPages}
           className="rounded border px-3 py-1 disabled:opacity-50"
           onClick={() => setPage(page + 1)}
         >
-          Next
+          {t("orders.next")}
         </button>
       </div>
     </div>

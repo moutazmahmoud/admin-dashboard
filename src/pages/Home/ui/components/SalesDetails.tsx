@@ -17,6 +17,7 @@ import {
 import { Line } from "react-chartjs-2";
 import { salesDataByMonth } from "@/lib/MockData";
 import CustomSelect from "@/components/CustomSelect";
+import { useTranslation } from "react-i18next";
 
 ChartJS.register(
   LineElement,
@@ -38,6 +39,7 @@ const GRADIENT_TO = "rgba(255, 255, 255, 0.1769)";
 const SalesDetails: React.FC = () => {
   const chartRef = useRef<ChartJS<"line"> | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string>("January");
+  const { t } = useTranslation();
   const delayedRef = useRef(false);
   const [isChartReady, setIsChartReady] = useState(false);
 
@@ -145,14 +147,14 @@ const SalesDetails: React.FC = () => {
   };
 
   return (
-    <div className="sales-details w-full rounded-xl bg-white p-8 pb-12 shadow-md hover:shadow-lg transition duration-300 ease-in-out">
+    <div className="sales-details w-full rounded-xl bg-white p-8 pb-12 shadow-md transition duration-300 ease-in-out hover:shadow-lg">
       <div className="mb-12 flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Sales Details</h3>
+        <h3 className="text-lg font-semibold">{t("dashboard.salesDetails")}</h3>
         <CustomSelect
           options={months.map((month) => ({ label: month, value: month }))}
           value={selectedMonth}
           onChange={setSelectedMonth}
-          placeholder="Select a month"
+          placeholder={t("dashboard.selectMonth")}
         />
       </div>
       {/* Always render the chart, it updates automatically when canvas is ready */}

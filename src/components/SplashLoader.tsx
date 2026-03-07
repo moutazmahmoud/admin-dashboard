@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 type SplashLoaderProps = {
   open: boolean;
@@ -12,6 +13,7 @@ const SplashLoader: React.FC<SplashLoaderProps> = ({
   minDuration = 800,
   onFinish,
 }) => {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(open);
   const [startTime, setStartTime] = useState<number | null>(null);
 
@@ -36,7 +38,7 @@ const SplashLoader: React.FC<SplashLoaderProps> = ({
         <motion.div
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-white via-zinc-50 to-zinc-100 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0 , pointerEvents: "none"}}
+          exit={{ opacity: 0, pointerEvents: "none" }}
           transition={{ duration: 0.4, ease: "easeInOut" }}
         >
           {/* Spinner */}
@@ -50,12 +52,12 @@ const SplashLoader: React.FC<SplashLoaderProps> = ({
 
           {/* Brand / Message */}
           <motion.p
-            className="mt-6 text-base font-semibold tracking-wide text-zinc-600 dark:text-zinc-300"
+            className="mt-6 font-semibold tracking-wide text-base text-zinc-600 dark:text-zinc-300"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            Loading...
+            {t("common.loading")}
           </motion.p>
         </motion.div>
       )}

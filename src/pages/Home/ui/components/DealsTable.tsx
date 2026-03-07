@@ -2,6 +2,7 @@ import { mockDeals } from "@/lib/MockData";
 import { Deal } from "@/types/Deal";
 import { MoveDown, MoveUp, MoveVertical } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const getStatusColor = (status: Deal["status"]) => {
   switch (status) {
@@ -19,6 +20,7 @@ const getStatusColor = (status: Deal["status"]) => {
 type SortOrder = "none" | "asc" | "desc";
 
 export default function DealsTable() {
+  const { t } = useTranslation();
   const [sortColumn, setSortColumn] = useState<keyof Deal | null>(null);
   const [sortOrder, setSortOrder] = useState<SortOrder>("none");
 
@@ -91,7 +93,7 @@ export default function DealsTable() {
   return (
     <div className="w-full overflow-x-auto rounded-[0.8rem] bg-white p-8 shadow-md transition duration-300 ease-in-out hover:shadow-lg">
       <div className="mb-8 flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Deals Table</h3>
+        <h3 className="text-lg font-semibold">{t("dashboard.dealsTable")}</h3>
       </div>
 
       <table className="min-w-full text-left text-sm text-gray-700">
@@ -99,31 +101,31 @@ export default function DealsTable() {
           <tr>
             <SortableTH
               onClick={() => handleSort("productName")}
-              label="Product Name"
+              label={t("table.productName")}
               icon={renderSortIcon("productName")}
               leftRounded
             />
             <SortableTH
               onClick={() => handleSort("location")}
-              label="Location"
+              label={t("table.location")}
               icon={renderSortIcon("location")}
             />
             <SortableTH
               onClick={() => handleSort("dateTime")}
-              label="Date-Time"
+              label={t("table.dateTime")}
               icon={renderSortIcon("dateTime")}
             />
             <SortableTH
               onClick={() => handleSort("pieces")}
-              label="Pieces"
+              label={t("table.pieces")}
               icon={renderSortIcon("pieces")}
             />
             <SortableTH
               onClick={() => handleSort("amount")}
-              label="Amount"
+              label={t("table.amount")}
               icon={renderSortIcon("amount")}
             />
-            <SortableTH label="Status" rightRounded />
+            <SortableTH label={t("table.status")} rightRounded />
           </tr>
         </thead>
 
@@ -159,7 +161,7 @@ export default function DealsTable() {
                     deal.status,
                   )}`}
                 >
-                  {deal.status}
+                  {t(`table.${deal.status.toLowerCase()}`)}
                 </span>
               </td>
             </tr>

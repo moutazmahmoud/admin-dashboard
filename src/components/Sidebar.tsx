@@ -9,6 +9,8 @@ import { useModalStore } from "@/store/useModalStore";
 import LogoShort from "@/assets/images/logoshort.png";
 import LogoLabel from "@/assets/images/logoLabel.png";
 
+import { useTranslation } from "react-i18next";
+
 const ITEM_HEIGHT = 48;
 
 interface SidebarProps {
@@ -18,13 +20,14 @@ interface SidebarProps {
 const Sidebar = ({ isExpanded }: SidebarProps) => {
   const { logout } = useAuthStore((state) => state);
   const openModal = useModalStore((state) => state.openModal);
+  const { t } = useTranslation();
 
   const handleLogout = () => {
     openModal({
       type: "logout",
       title: "Confirm Logout",
       content: "Are you sure you want to log out?",
-      confirmText: "Logout",
+      confirmText: t("common.logout"),
       onConfirm: () => {
         console.log("User logged out");
         logout();
@@ -52,7 +55,6 @@ const Sidebar = ({ isExpanded }: SidebarProps) => {
             x: isExpanded ? 0 : 4,
           }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          
         />
         <motion.img
           src={LogoLabel}
@@ -82,12 +84,12 @@ const Sidebar = ({ isExpanded }: SidebarProps) => {
           />
         )}
         {navItems.map((item) => (
-          <NavItem key={item.to} {...item} isExpanded={isExpanded} />
+          <NavItem key={item.to} {...item} label={t(`common.${item.translationKey}`)} isExpanded={isExpanded} />
         ))}
         <div className="my-4 h-[1px] w-full bg-[#E8E8E8]"></div>
         <NavItem
           onClick={handleLogout}
-          label="Logout"
+          label={t("common.logout")}
           Icon={LogoutIcon}
           isExpanded={isExpanded}
         />

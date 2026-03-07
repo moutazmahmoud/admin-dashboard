@@ -2,6 +2,7 @@ import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useModalStore } from "@/store/useModalStore";
 import Button from "@/components/Button";
+import { useTranslation } from "react-i18next";
 
 const backdropVariants = {
   hidden: { opacity: 0 },
@@ -17,6 +18,7 @@ const modalVariants = {
 const GlobalModal: React.FC = () => {
   const { isOpen, title, content, confirmText, onConfirm, closeModal } =
     useModalStore();
+  const { t } = useTranslation();
 
   return (
     <AnimatePresence>
@@ -42,7 +44,7 @@ const GlobalModal: React.FC = () => {
             <div className="mb-4">{content}</div>
             <div className="flex justify-end gap-2">
               <Button onClick={closeModal} variant="secondary">
-                Cancel
+                {t("common.cancel")}
               </Button>
 
               {onConfirm && (

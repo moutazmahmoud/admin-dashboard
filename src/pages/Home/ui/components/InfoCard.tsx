@@ -24,8 +24,8 @@ const InfoCard = ({
   const isUp = change?.direction === "up";
 
   return (
-    <div className="card relative w-full bg-base-100 p-4 shadow-md hover:shadow-lg transition duration-300 ease-in-out hover:scale-[1.02]">
-      <div className="flex flex-col">
+    <div className="card relative flex w-full flex-row justify-between bg-base-100 p-4 shadow-md transition duration-300 ease-in-out hover:scale-[1.02] hover:shadow-lg">
+      <div className="flex flex-col justify-between">
         <div>
           <div className="mb-4 font-semibold text-text/70">{title}</div>
 
@@ -52,7 +52,7 @@ const InfoCard = ({
           </div>
         )}
       </div>
-      <div className="h-15 w-15 absolute right-4 top-4 rounded-3xl">
+      <div className="h-16 w-16 rounded-3xl">
         <img className="h-full w-full" src={imageUrl} alt="" />
       </div>
     </div>

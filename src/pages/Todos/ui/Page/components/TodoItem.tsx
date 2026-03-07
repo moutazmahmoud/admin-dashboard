@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Todo } from "@/types/todo";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   todo: Todo;
@@ -8,7 +9,13 @@ type Props = {
   onUpdateText: (id: string, text: string) => void | Promise<void>;
 };
 
-export default function TodoItem({ todo, onToggle, onRemove, onUpdateText }: Props) {
+export default function TodoItem({
+  todo,
+  onToggle,
+  onRemove,
+  onUpdateText,
+}: Props) {
+  const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(todo.text);
 
@@ -29,7 +36,7 @@ export default function TodoItem({ todo, onToggle, onRemove, onUpdateText }: Pro
       {!editing ? (
         <span
           onDoubleClick={() => setEditing(true)}
-          className={todo.completed ? "line-through text-gray-400" : ""}
+          className={todo.completed ? "text-gray-400 line-through" : ""}
         >
           {todo.text}
         </span>
@@ -43,8 +50,11 @@ export default function TodoItem({ todo, onToggle, onRemove, onUpdateText }: Pro
           className="border px-1"
         />
       )}
-      <button onClick={() => onRemove(todo.id)} className="ml-auto text-red-500">
-        Delete
+      <button
+        onClick={() => onRemove(todo.id)}
+        className="ml-auto text-red-500"
+      >
+        {t("todos.delete")}
       </button>
     </li>
   );

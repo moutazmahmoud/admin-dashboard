@@ -1,5 +1,6 @@
 import { Product } from "@/types/Product";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export const ProductModal = ({
   open,
@@ -12,6 +13,7 @@ export const ProductModal = ({
   initialProduct?: Product | null;
   onSave: (data: Omit<Product, "id"> & { id?: number }) => void;
 }) => {
+  const { t } = useTranslation();
   const [form, setForm] = React.useState<Omit<Product, "id"> & { id?: number }>(
     initialProduct ?? {
       name: "",
@@ -43,20 +45,22 @@ export const ProductModal = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="animate-scaleIn w-full max-w-xl space-y-4 rounded-xl bg-white p-6 shadow-xl">
         <h2 className="text-xl font-bold">
-          {form.id ? "Edit Product" : "Add Product"}
+          {form.id
+            ? t("productModal.editProduct")
+            : t("productModal.addProduct")}
         </h2>
 
         <div className="space-y-3">
           <input
             className="w-full rounded border p-2"
-            placeholder="Product name"
+            placeholder={t("productModal.productName")}
             value={form.name}
             onChange={(e) => handleChange("name", e.target.value)}
           />
 
           <textarea
             className="w-full rounded border p-2"
-            placeholder="Description"
+            placeholder={t("productModal.description")}
             value={form.description}
             onChange={(e) => handleChange("description", e.target.value)}
           />
@@ -64,7 +68,7 @@ export const ProductModal = ({
           <input
             className="w-full rounded border p-2"
             type="number"
-            placeholder="Price"
+            placeholder={t("productModal.price")}
             value={form.price}
             onChange={(e) => handleChange("price", Number(e.target.value))}
           />
@@ -72,7 +76,7 @@ export const ProductModal = ({
           <input
             className="w-full rounded border p-2"
             type="number"
-            placeholder="Rating (0-5)"
+            placeholder={t("productModal.rating")}
             value={form.rating}
             onChange={(e) => handleChange("rating", Number(e.target.value))}
           />
@@ -80,7 +84,7 @@ export const ProductModal = ({
           <input
             className="w-full rounded border p-2"
             type="number"
-            placeholder="Reviews Count"
+            placeholder={t("productModal.reviewsCount")}
             value={form.reviewsCount}
             onChange={(e) =>
               handleChange("reviewsCount", Number(e.target.value))
@@ -89,7 +93,7 @@ export const ProductModal = ({
 
           <input
             className="w-full rounded border p-2"
-            placeholder="Image URLs (comma separated)"
+            placeholder={t("productModal.imageUrls")}
             value={form.images.join(", ")}
             onChange={(e) =>
               handleChange(
@@ -102,13 +106,13 @@ export const ProductModal = ({
 
         <div className="flex justify-end gap-2">
           <button onClick={onClose} className="rounded bg-gray-200 px-4 py-2">
-            Cancel
+            {t("productModal.cancel")}
           </button>
           <button
             onClick={handleSubmit}
             className="rounded bg-blue-600 px-4 py-2 text-white"
           >
-            Save
+            {t("productModal.save")}
           </button>
         </div>
       </div>

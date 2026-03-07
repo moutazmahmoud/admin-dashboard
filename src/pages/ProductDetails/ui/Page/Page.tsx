@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { mockProducts as products } from "@/lib/MockData";
 import Rating from "@/components/Rating";
+import { useTranslation } from "react-i18next";
 
 const ProductDetails: React.FC = () => {
+  const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const product = products.find((p) => p.id === Number(id));
@@ -17,7 +19,8 @@ const ProductDetails: React.FC = () => {
     }
   }, [product, navigate]);
 
-  if (!product) return <div className="p-6">Product not found</div>;
+  if (!product)
+    return <div className="p-6">{t("productDetails.notFound")}</div>;
 
   return (
     <div className="p-6">
@@ -35,7 +38,7 @@ const ProductDetails: React.FC = () => {
           <div className="mt-3 flex items-center gap-3">
             <Rating rating={product.rating} />
             <div className="text-sm text-gray-500">
-              {product.reviewsCount} reviews
+              {product.reviewsCount} {t("productDetails.reviews")}
             </div>
           </div>
 
@@ -47,19 +50,23 @@ const ProductDetails: React.FC = () => {
 
           <div className="mt-6 flex gap-3">
             <button className="rounded-lg bg-black px-4 py-2 text-white">
-              Add to Cart
+              {t("productDetails.addToCart")}
             </button>
             <button className="rounded-lg border px-4 py-2">
-              Add to Favorites
+              {t("productDetails.addToFavorites")}
             </button>
           </div>
 
           <div className="mt-6">
-            <h4 className="mb-2 font-semibold">Product Details</h4>
+            <h4 className="mb-2 font-semibold">
+              {t("productDetails.productDetailsTitle")}
+            </h4>
             <ul className="list-inside list-disc text-sm text-gray-600">
-              <li>Category: Coffee</li>
-              <li>Stock: In Stock</li>
-              <li>SKU: PROD-{product.id}</li>
+              <li>{t("productDetails.category")}</li>
+              <li>{t("productDetails.stock")}</li>
+              <li>
+                {t("productDetails.sku")} PROD-{product.id}
+              </li>
             </ul>
           </div>
 
@@ -68,21 +75,23 @@ const ProductDetails: React.FC = () => {
               onClick={() => navigate(-1)}
               className="text-sm text-gray-600"
             >
-              Back
+              {t("productDetails.back")}
             </button>
           </div>
         </div>
       </div>
 
       <div className="mt-8">
-        <h3 className="mb-3 text-lg font-semibold">Related Products</h3>
+        <h3 className="mb-3 text-lg font-semibold">
+          {t("productDetails.relatedProducts")}
+        </h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {products
             .filter((p) => p.id !== product.id)
             .map((p) => (
               <div
                 key={p.id}
-                className="rounded-lg bg-white p-3 shadow cursor-pointer"
+                className="cursor-pointer rounded-lg bg-white p-3 shadow"
                 onClick={() => navigate(`/products/${p.id}`)}
               >
                 <div

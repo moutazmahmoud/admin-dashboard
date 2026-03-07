@@ -1,0 +1,220 @@
+{
+  "common": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "favorites": "Favorites",
+    "inbox": "Inbox",
+    "orderLists": "Order Lists",
+    "productStock": "Product Stock",
+    "todos": "To-Do",
+    "analytics": "Analytics",
+    "contact": "Contact",
+    "invoice": "Invoice",
+    "uiElements": "UI Elements",
+    "team": "Team",
+    "table": "Table",
+    "pages": "Pages",
+    "login": "Login",
+    "pricing": "Pricing",
+    "checkout": "Checkout",
+    "error404": "Error 404",
+    "settings": "Settings",
+    "logout": "Logout",
+    "search": "Search...",
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading..."
+  },
+  "profile": {
+    "editProfile": "Edit Profile",
+    "change": "Change",
+    "allowedFormats": "Allowed JPG, GIF or PNG. Max size of 800K",
+    "displayName": "Display Name",
+    "yourName": "Your name",
+    "newPassword": "New Password",
+    "leaveEmpty": "Leave empty to keep current password",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "save": "Save",
+    "profileUpdated": "Profile updated!"
+  },
+  "notifications": {
+    "newUser": "New user registered",
+    "systemUpdate": "System update available"
+  },
+  "productModal": {
+    "editProduct": "Edit Product",
+    "addProduct": "Add Product",
+    "productName": "Product name",
+    "description": "Description",
+    "price": "Price",
+    "rating": "Rating (0-5)",
+    "reviewsCount": "Reviews Count",
+    "imageUrls": "Image URLs (comma separated)",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "calendar": {
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat"
+  },
+  "auth": {
+    "loginTitle": "Login to Your Account",
+    "loginDesc": "Enter your credentials to continue",
+    "loginBtn": "Login",
+    "noAccount": "Dont have an account?",
+    "signUp": "Sign Up",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Enter your email",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter password",
+    "forgotPasswordLink": "Forgot Password?",
+    "registerTitle": "Create an Account",
+    "registerDesc": "Create an account to continue",
+    "registerBtn": "Sign Up",
+    "hasAccount": "Already have an account?",
+    "loginLink": "Login",
+    "userNameLabel": "User name",
+    "userNamePlaceholder": "Enter your user name",
+    "termsCheck": "I agree to the Terms and Conditions",
+    "forgotTitle": "Forgot Password",
+    "forgotDesc": "Enter your email to receive a reset link",
+    "sending": "Sending...",
+    "sendResetBtn": "Send Reset Email",
+    "backTo": "Back to",
+    "updateTitle": "Set New Password",
+    "updateDesc": "Enter your new password",
+    "updateBtn": "Update Password",
+    "errorEmptyFields": "Please fill in all fields",
+    "errorInvalidEmail": "Please enter a valid email address",
+    "errorLogin": "Login error",
+    "errorShortPassword": "Password must be at least 6 characters",
+    "errorTerms": "You must agree to the terms and conditions",
+    "errorRegister": "Registration error",
+    "successResetSent": "Password reset email sent successfully.",
+    "errorResetSent": "Failed to send reset email.",
+    "successPasswordUpdate": "Password updated successfully",
+    "errorPasswordUpdate": "Failed to update password"
+  },
+  "dashboard": {
+    "totalUsers": "Total Users",
+    "fromYesterday": "from yesterday",
+    "visitors": "Visitors",
+    "sinceLastWeek": "since last week",
+    "orders": "Orders",
+    "thisMonth": "this month",
+    "revenue": "Revenue",
+    "thisWeek": "this week",
+    "salesDetails": "Sales Details",
+    "selectMonth": "Select a month",
+    "dealsTable": "Deals Table"
+  },
+  "table": {
+    "productName": "Product Name",
+    "location": "Location",
+    "dateTime": "Date-Time",
+    "pieces": "Pieces",
+    "amount": "Amount",
+    "status": "Status",
+    "delivered": "Delivered",
+    "pending": "Pending",
+    "cancelled": "Cancelled"
+  },
+  "productsPage": {
+    "addProduct": "Add Product",
+    "productName": "Product name",
+    "price": "Price",
+    "productAdded": "Product added!",
+    "viewProduct": "View Product"
+  },
+  "slider": {
+    "slide1": {
+      "date": "September 12-22",
+      "title": "Enjoy Free Home Delivery This Summer",
+      "desc": "Designer Dresses - Pick from trendy Designer Dress.",
+      "cta": "Get Started"
+    },
+    "slide2": {
+      "date": "October 1-10",
+      "title": "Exclusive Autumn Sale",
+      "desc": "Up to 40% off on seasonal essentials  limited-time only.",
+      "cta": "Shop Now"
+    },
+    "slide3": {
+      "date": "November 15-25",
+      "title": "Black Friday Mega Deals",
+      "desc": "Unbeatable discounts on electronics, fashion, and more.",
+      "cta": "Explore Deals"
+    },
+    "slide4": {
+      "date": "December 1-10",
+      "title": "Holiday Gift Guide",
+      "desc": "Find the perfect gifts for everyone on your list.",
+      "cta": "Browse Gifts"
+    }
+  },
+  "productDetails": {
+    "notFound": "Product not found",
+    "reviews": "reviews",
+    "addToCart": "Add to Cart",
+    "addToFavorites": "Add to Favorites",
+    "productDetailsTitle": "Product Details",
+    "category": "Category: Coffee",
+    "stock": "Stock: In Stock",
+    "sku": "SKU:",
+    "back": "Back",
+    "relatedProducts": "Related Products"
+  },
+  "analytics": {
+    "smartInsights": "Smart Insights",
+    "insight1": "Peak sales hour is 7 PM  consider extending promotions.",
+    "insight2": "Latte sales increased by 12% vs last week.",
+    "insight3": "Cancellation rate rose by +6% today.",
+    "topItems": "Top Items",
+    "sold": "sold"
+  },
+  "favoritesPage": {
+    "noFavorites": "No favorites yet",
+    "browseDesc": "Browse products and click the heart icon to save items you like. They will appear here for quick access anytime.",
+    "browseLink": "Browse Products"
+  },
+  "orders": {
+    "title": "Orders",
+    "selectOrderType": "Select Order Type",
+    "all": "All",
+    "delivery": "Delivery",
+    "pickup": "Pickup",
+    "completed": "Completed",
+    "pending": "Pending",
+    "filterBy": "Filter By",
+    "date": "Date",
+    "orderType": "Order Type",
+    "orderStatus": "Order Status",
+    "resetFilter": "Reset Filter",
+    "orderId": "Order ID",
+    "customer": "Customer",
+    "amount": "Amount",
+    "type": "Type",
+    "status": "Status",
+    "prev": "Prev",
+    "pageOf": "Page {{page}} of {{totalPages}}",
+    "next": "Next"
+  },
+  "todos": {
+    "title": "My Todos",
+    "placeholder": "Add new todo...",
+    "adding": "Adding...",
+    "add": "Add",
+    "loading": "Loading...",
+    "empty": "No todos yet.",
+    "delete": "Delete"
+  },
+  "productStock": {
+    "title": "ProductsStock"
+  }
+}

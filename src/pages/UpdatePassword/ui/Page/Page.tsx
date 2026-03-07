@@ -3,8 +3,10 @@ import { supabase } from "@/supabase/supabase";
 import InputField from "@/components/Input";
 import AuthModal from "@/components/AuthModal";
 import PageWrapper from "@/components/PageWrapper";
+import { useTranslation } from "react-i18next";
 
 export default function UpdatePassword() {
+  const { t } = useTranslation();
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -24,9 +26,9 @@ export default function UpdatePassword() {
 
       if (error) throw error;
 
-      setSuccess("Password updated successfully");
+      setSuccess(t("auth.successPasswordUpdate"));
     } catch (err: any) {
-      setError(err.message || "Failed to update password");
+      setError(err.message || t("auth.errorPasswordUpdate"));
     } finally {
       setLoading(false);
     }
@@ -35,9 +37,9 @@ export default function UpdatePassword() {
   return (
     <PageWrapper>
       <AuthModal
-        title="Set New Password"
-        description="Enter your new password"
-        buttonText={loading ? "Loading..." : "Update Password"}
+        title={t("auth.updateTitle")}
+        description={t("auth.updateDesc")}
+        buttonText={loading ? t("common.loading") : t("auth.updateBtn")}
         onClick={handleUpdatePassword}
         buttonDisabled={loading}
       >
@@ -47,7 +49,7 @@ export default function UpdatePassword() {
           name="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter password"
+          placeholder={t("auth.passwordPlaceholder")}
           error={error}
           classes="mb-6"
         />
@@ -57,5 +59,4 @@ export default function UpdatePassword() {
       </AuthModal>
     </PageWrapper>
   );
- 
 }

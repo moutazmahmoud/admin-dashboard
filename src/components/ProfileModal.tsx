@@ -2,12 +2,14 @@ import { useState, useEffect, useRef } from "react";
 import { updateProfile, updatePassword } from "@/supabase/supabase";
 import { useAuthStore } from "@/store/useAuthStore";
 import ProfileImg from "@/assets/images/empty-avatar.jpg";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   onClose: () => void;
 };
 
 export default function ProfileModal({ onClose }: Props) {
+  const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const [loading, setLoading] = useState(false);
   const [displayName, setDisplayName] = useState(user?.displayName || "");
@@ -36,7 +38,7 @@ export default function ProfileModal({ onClose }: Props) {
 
       if (password) await updatePassword(password);
 
-      alert("Profile updated!");
+      alert(t("profile.profileUpdated"));
       onClose();
     } catch (err: any) {
       alert(err.message);
@@ -48,7 +50,9 @@ export default function ProfileModal({ onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
-        <h2 className="mb-6 text-2xl font-bold text-gray-800">Edit Profile</h2>
+        <h2 className="mb-6 text-2xl font-bold text-gray-800">
+          {t("profile.editProfile")}
+        </h2>
 
         <div className="mb-8 flex flex-col items-center gap-4">
           <div className="group relative">
@@ -60,7 +64,9 @@ export default function ProfileModal({ onClose }: Props) {
               onClick={() => fileInputRef.current?.click()}
               className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 transition-opacity group-hover:opacity-100"
             >
-              <span className="text-sm font-medium text-white">Change</span>
+              <span className="text-sm font-medium text-white">
+                {t("profile.change")}
+              </span>
             </button>
           </div>
           <input
@@ -70,27 +76,25 @@ export default function ProfileModal({ onClose }: Props) {
             onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
             className="hidden"
           />
-          <p className="text-xs text-gray-400">
-            Allowed JPG, GIF or PNG. Max size of 800K
-          </p>
+          <p className="text-xs text-gray-400">{t("profile.allowedFormats")}</p>
         </div>
 
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-semibold text-gray-700">
-              Display Name
+              {t("profile.displayName")}
             </label>
             <input
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               className="mt-1 w-full rounded-xl border border-gray-200 px-4 py-2.5 outline-none transition-all focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-              placeholder="Your name"
+              placeholder={t("profile.yourName")}
             />
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-gray-700">
-              New Password
+              {t("profile.newPassword")}
             </label>
             <input
               type="password"
@@ -100,7 +104,7 @@ export default function ProfileModal({ onClose }: Props) {
               className="mt-1 w-full rounded-xl border border-gray-200 px-4 py-2.5 outline-none transition-all focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
             />
             <p className="mt-1 text-xs text-gray-400">
-              Leave empty to keep current password
+              {t("profile.leaveEmpty")}
             </p>
           </div>
         </div>
@@ -110,14 +114,14 @@ export default function ProfileModal({ onClose }: Props) {
             onClick={onClose}
             className="rounded-xl px-6 py-2.5 font-semibold text-gray-600 transition-colors hover:bg-gray-100"
           >
-            Cancel
+            {t("profile.cancel")}
           </button>
           <button
             onClick={handleSave}
             disabled={loading}
             className="flex min-w-[100px] items-center justify-center rounded-xl bg-blue-600 px-6 py-2.5 font-semibold text-white transition-all hover:bg-blue-700 disabled:opacity-50"
           >
-            {loading ? "Saving..." : "Save"}
+            {loading ? t("profile.saving") : t("profile.save")}
           </button>
         </div>
       </div>

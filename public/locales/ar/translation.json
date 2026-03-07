@@ -1,0 +1,220 @@
+{
+  "common": {
+    "dashboard": "لوحة القيادة",
+    "products": "المنتجات",
+    "favorites": "المفضلة",
+    "inbox": "صندوق الوارد",
+    "orderLists": "قوائم الطلبات",
+    "productStock": "مخزون المنتجات",
+    "todos": "المهام",
+    "analytics": "التحليلات",
+    "contact": "جهة الاتصال",
+    "invoice": "الفاتورة",
+    "uiElements": "عناصر واجهة المستخدم",
+    "team": "الفريق",
+    "table": "الجدول",
+    "pages": "الصفحات",
+    "login": "تسجيل الدخول",
+    "pricing": "التسعير",
+    "checkout": "الدفع",
+    "error404": "خطأ 404",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج",
+    "search": "بحث...",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "loading": "جاري التحميل..."
+  },
+  "profile": {
+    "editProfile": "تعديل الملف الشخصي",
+    "change": "تغيير",
+    "allowedFormats": "مسموح بصيغ JPG GIF أو PNG. أقصى حجم 800 كيلوبايت",
+    "displayName": "اسم العرض",
+    "yourName": "اسمك",
+    "newPassword": "كلمة المرور الجديدة",
+    "leaveEmpty": "اتركه فارغا للاحتفاظ بكلمة المرور الحالية",
+    "cancel": "إلغاء",
+    "saving": "جاري الحفظ...",
+    "save": "حفظ",
+    "profileUpdated": "تم تحديث الملف الشخصي!"
+  },
+  "notifications": {
+    "newUser": "مستخدم جديد مسجل",
+    "systemUpdate": "تحديث النظام متاح"
+  },
+  "productModal": {
+    "editProduct": "تعديل المنتج",
+    "addProduct": "إضافة منتج",
+    "productName": "اسم المنتج",
+    "description": "الوصف",
+    "price": "السعر",
+    "rating": "التقييم (0-5)",
+    "reviewsCount": "عدد التقييمات",
+    "imageUrls": "روابط الصور (مفصولة بفاصلة)",
+    "cancel": "إلغاء",
+    "save": "حفظ"
+  },
+  "calendar": {
+    "sun": "الأحد",
+    "mon": "الإثنين",
+    "tue": "الثلاثاء",
+    "wed": "الأربعاء",
+    "thu": "الخميس",
+    "fri": "الجمعة",
+    "sat": "السبت"
+  },
+  "auth": {
+    "loginTitle": "تسجيل الدخول إلى حسابك",
+    "loginDesc": "أدخل بيانات الاعتماد الخاصة بك للمتابعة",
+    "loginBtn": "تسجيل الدخول",
+    "noAccount": "ليس لديك حساب",
+    "signUp": "إنشاء حساب",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "أدخل بريدك الإلكتروني",
+    "passwordLabel": "كلمة المرور",
+    "passwordPlaceholder": "أدخل كلمة المرور",
+    "forgotPasswordLink": "هل نسيت كلمة المرور",
+    "registerTitle": "إنشاء حساب",
+    "registerDesc": "قم بإنشاء حساب للمتابعة",
+    "registerBtn": "إنشاء حساب",
+    "hasAccount": "لديك حساب بالفعل",
+    "loginLink": "تسجيل الدخول",
+    "userNameLabel": "اسم المستخدم",
+    "userNamePlaceholder": "أدخل اسم المستخدم الخاص بك",
+    "termsCheck": "أوافق على الشروط والأحكام",
+    "forgotTitle": "نسيت كلمة المرور",
+    "forgotDesc": "أدخل بريدك الإلكتروني لاستلام رابط إعادة التعيين",
+    "sending": "جاري الإرسال...",
+    "sendResetBtn": "إرسال رابط إعادة التعيين",
+    "backTo": "العودة إلى",
+    "updateTitle": "تعيين كلمة مرور جديدة",
+    "updateDesc": "أدخل كلمة المرور الجديدة",
+    "updateBtn": "تحديث كلمة المرور",
+    "errorEmptyFields": "يرجى ملء جميع الحقول",
+    "errorInvalidEmail": "يرجى إدخال عنوان بريد إلكتروني صالح",
+    "errorLogin": "خطأ في تسجيل الدخول",
+    "errorShortPassword": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+    "errorTerms": "يجب عليك الموافقة على الشروط والأحكام",
+    "errorRegister": "خطأ في التسجيل",
+    "successResetSent": "تم إرسال البريد الإلكتروني لإعادة تعيين كلمة المرور بنجاح.",
+    "errorResetSent": "فشل إرسال بريد إعادة التعيين.",
+    "successPasswordUpdate": "تم تحديث كلمة المرور بنجاح",
+    "errorPasswordUpdate": "فشل في تحديث كلمة المرور"
+  },
+  "dashboard": {
+    "totalUsers": "إجمالي المستخدمين",
+    "fromYesterday": "منذ الأمس",
+    "visitors": "الزوار",
+    "sinceLastWeek": "منذ الأسبوع الماضي",
+    "orders": "الطلبات",
+    "thisMonth": "هذا الشهر",
+    "revenue": "الإيرادات",
+    "thisWeek": "هذا الأسبوع",
+    "salesDetails": "تفاصيل المبيعات",
+    "selectMonth": "اختر شهرا",
+    "dealsTable": "جدول الصفقات"
+  },
+  "table": {
+    "productName": "اسم المنتج",
+    "location": "الموقع",
+    "dateTime": "التاريخ-الوقت",
+    "pieces": "القطع",
+    "amount": "المبلغ",
+    "status": "الحالة",
+    "delivered": "تم التوصيل",
+    "pending": "قيد الانتظار",
+    "cancelled": "ملغى"
+  },
+  "productsPage": {
+    "addProduct": "إضافة منتج",
+    "productName": "اسم المنتج",
+    "price": "السعر",
+    "productAdded": "تمت إضافة المنتج!",
+    "viewProduct": "عرض المنتج"
+  },
+  "slider": {
+    "slide1": {
+      "date": "- سبتمبر",
+      "title": "استمتع بتوصيل مجاني للمنزل هذا الصيف",
+      "desc": "فساتين مصممة - اختر من الفساتين العصرية.",
+      "cta": "ابدأ الآن"
+    },
+    "slide2": {
+      "date": "- أكتوبر",
+      "title": "تخفيضات الخريف الحصرية",
+      "desc": "خصم يصل إلى 40% على المستلزمات الموسمية  لفترة محدودة فقط.",
+      "cta": "تسوق الآن"
+    },
+    "slide3": {
+      "date": "- نوفمبر",
+      "title": "عروض الجمعة البيضاء الكبرى",
+      "desc": "خصومات لا تقبل المنافسة على الإلكترونيات الأزياء والمزيد.",
+      "cta": "اكتشف العروض"
+    },
+    "slide4": {
+      "date": "- ديسمبر",
+      "title": "دليل هدايا العطلات",
+      "desc": "اعثر على الهدايا المثالية للجميع في قائمتك.",
+      "cta": "تصفح الهدايا"
+    }
+  },
+  "productDetails": {
+    "notFound": "المنتج غير موجود",
+    "reviews": "تقييمات",
+    "addToCart": "أضف إلى السلة",
+    "addToFavorites": "أضف إلى المفضلة",
+    "productDetailsTitle": "تفاصيل المنتج",
+    "category": "الفئة: قهوة",
+    "stock": "المخزون: متوفر",
+    "sku": "رمز التخزين:",
+    "back": "رجوع",
+    "relatedProducts": "منتجات ذات صلة"
+  },
+  "analytics": {
+    "smartInsights": "رؤى ذكية",
+    "insight1": "ساعة ذروة المبيعات هي 7 مساء - يرجى النظر في تمديد العروض.",
+    "insight2": "ارتفعت مبيعات اللاتيه بنسبة 12% مقارنة بالأسبوع الماضي.",
+    "insight3": "ارتفع معدل الإلغاء بنسبة +6% اليوم.",
+    "topItems": "أفضل العناصر",
+    "sold": "مباع"
+  },
+  "favoritesPage": {
+    "noFavorites": "لا توجد مفضلات بعد",
+    "browseDesc": "تصفح المنتجات وانقر على أيقونة القلب لحفظ العناصر التي تعجبك. ستظهر هنا للوصول السريع في أي وقت.",
+    "browseLink": "تصفح المنتجات"
+  },
+  "orders": {
+    "title": "الطلبات",
+    "selectOrderType": "اختر نوع الطلب",
+    "all": "الكل",
+    "delivery": "توصيل",
+    "pickup": "استلام",
+    "completed": "مكتمل",
+    "pending": "قيد الانتظار",
+    "filterBy": "تصفية بواسطة",
+    "date": "التاريخ",
+    "orderType": "نوع الطلب",
+    "orderStatus": "حالة الطلب",
+    "resetFilter": "إعادة ضبط الفلتر",
+    "orderId": "معرف الطلب",
+    "customer": "العميل",
+    "amount": "المبلغ",
+    "type": "النوع",
+    "status": "الحالة",
+    "prev": "السابق",
+    "pageOf": "صفحة {{page}} من {{totalPages}}",
+    "next": "التالي"
+  },
+  "todos": {
+    "title": "مهامي",
+    "placeholder": "إضافة مهمة جديدة...",
+    "adding": "جار الإضافة...",
+    "add": "إضافة",
+    "loading": "جار التحميل...",
+    "empty": "لا توجد مهام بعد.",
+    "delete": "حذف"
+  },
+  "productStock": {
+    "title": "مخزون المنتجات"
+  }
+}

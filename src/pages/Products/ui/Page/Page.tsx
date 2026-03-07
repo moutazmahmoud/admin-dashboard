@@ -4,8 +4,10 @@ import BannerSlider from "../components/BannerSlider";
 import ProductsGrid from "../components/ProductsGrid";
 import AddProductForm from "../components/AddProduct";
 import Button from "@/components/Button";
+import { useTranslation } from "react-i18next";
 
 const Products: FC = () => {
+  const { t } = useTranslation();
   const [showAddProductForm, setShowAddProductForm] = useState(false);
   return (
     <PageWrapper>
@@ -16,7 +18,7 @@ const Products: FC = () => {
             className=""
             onClick={() => setShowAddProductForm(true)}
           >
-            Add Product
+            {t("productsPage.addProduct")}
           </Button>
           <div className="min-h-6"></div>
           <BannerSlider />

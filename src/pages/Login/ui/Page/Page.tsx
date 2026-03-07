@@ -5,10 +5,12 @@ import AuthModal from "@/components/AuthModal";
 import { Link, useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/PageWrapper";
 import { loginUser } from "@/services/authService";
+import { useTranslation } from "react-i18next";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
+  const { t } = useTranslation();
   const setUser = useAuthStore((state) => state.setUser);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,13 +30,13 @@ export default function Login() {
     if (loading) return;
 
     if (!email || !password) {
-      return setGeneralError("Please fill in all fields");
+      return setGeneralError(t("auth.errorEmptyFields"));
     }
 
     if (!emailRegex.test(email)) {
       return setErrors((prev) => ({
         ...prev,
-        email: "Please enter a valid email address",
+        email: t("auth.errorInvalidEmail"),
       }));
     }
 
@@ -45,7 +47,7 @@ export default function Login() {
       console.log("result:", result.id);
       navigate("/"); // redirect to dashboard
     } catch (err: any) {
-      setGeneralError(err.message || "Login error");
+      setGeneralError(err.message || t("auth.errorLogin"));
     } finally {
       setLoading(false);
     }
@@ -54,16 +56,16 @@ export default function Login() {
   return (
     <PageWrapper>
       <AuthModal
-        title="Login to Your Account"
-        description="Enter your credentials to continue"
-        buttonText={loading ? "Loading..." : "Login"}
+        title={t("auth.loginTitle")}
+        description={t("auth.loginDesc")}
+        buttonText={loading ? t("common.loading") : t("auth.loginBtn")}
         onClick={handleLogin}
         buttonDisabled={loading || isFormInvalid}
         bottomChildren={
           <div className="mt-4 flex items-center justify-center">
-            Don’t have an account?
+            {t("auth.noAccount")}
             <Link to="/auth/register" className="ml-2 text-blue-600 underline">
-              Sign Up
+              {t("auth.signUp")}
             </Link>
           </div>
         }
@@ -72,7 +74,7 @@ export default function Login() {
           htmlFor="email"
           className="mb-2 block text-[1.125rem] font-semibold"
         >
-          Email
+          {t("auth.emailLabel")}
         </label>
         <InputField
           type="email"
@@ -83,7 +85,7 @@ export default function Login() {
             setEmail(e.target.value);
             if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
           }}
-          placeholder="Enter your email"
+          placeholder={t("auth.emailPlaceholder")}
           error={errors.email}
           classes="mb-6"
         />
@@ -93,9 +95,9 @@ export default function Login() {
             htmlFor="password"
             className="block text-[1.125rem] font-semibold"
           >
-            Password
+            {t("auth.passwordLabel")}
           </label>
-          <Link to="/auth/forgot-password">Forgot Password?</Link>
+          <Link to="/auth/forgot-password">{t("auth.forgotPasswordLink")}</Link>
         </div>
         <InputField
           type="password"
@@ -107,7 +109,7 @@ export default function Login() {
             if (errors.password)
               setErrors((prev) => ({ ...prev, password: "" }));
           }}
-          placeholder="Enter password"
+          placeholder={t("auth.passwordPlaceholder")}
           error={errors.password}
           classes="mb-6"
         />

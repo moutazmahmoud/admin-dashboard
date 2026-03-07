@@ -3,9 +3,10 @@ import { BrowserRouter } from "react-router-dom";
 
 import App from "./App.tsx";
 import "./styles/index.css";
+import "./i18n";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <BrowserRouter>
-      <App />
+    <App />
   </BrowserRouter>,
 );

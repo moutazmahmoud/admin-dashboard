@@ -7,8 +7,10 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { ProductModal } from "@/components/ProductModal";
 import { useFavoritesStore } from "@/store/useFavoritesStore";
+import { useTranslation } from "react-i18next";
 
 const ProductCard = (props: Product) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
   const [, setProducts] = useState<Product[]>([]);
@@ -70,8 +72,15 @@ const ProductCard = (props: Product) => {
             </div>
           </div>
         </div>
-        <button className="h-min rounded-full bg-[#F9F9F9] p-2" onClick={() => toggleFavorite(props)}>
-          <Heart className={`h-4 w-4 text-red-500` + (isFavorite ? " fill-red-500" : "")}  />
+        <button
+          className="h-min rounded-full bg-[#F9F9F9] p-2"
+          onClick={() => toggleFavorite(props)}
+        >
+          <Heart
+            className={
+              `h-4 w-4 text-red-500` + (isFavorite ? " fill-red-500" : "")
+            }
+          />
         </button>
       </div>
       <div className="flex w-full justify-between">
@@ -80,14 +89,14 @@ const ProductCard = (props: Product) => {
           variant="secondary"
           onClick={onEditProduct()}
         >
-          Edit Product
+          {t("productModal.editProduct")}
         </Button>
         <Button
           className="mt-3 w-min whitespace-nowrap"
           variant="primary"
           onClick={onViewProduct()}
         >
-          View Product
+          {t("productsPage.viewProduct")}
         </Button>
       </div>
       <ProductModal

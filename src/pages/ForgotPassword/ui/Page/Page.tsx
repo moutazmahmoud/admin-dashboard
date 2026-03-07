@@ -4,8 +4,10 @@ import InputField from "@/components/Input";
 import AuthModal from "@/components/AuthModal";
 import { Link } from "react-router-dom";
 import PageWrapper from "@/components/PageWrapper";
+import { useTranslation } from "react-i18next";
 
 export default function ForgotPassword() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -27,9 +29,9 @@ export default function ForgotPassword() {
 
       if (error) throw error;
 
-      setMessage("Password reset email sent successfully.");
+      setMessage(t("auth.successResetSent"));
     } catch (err: any) {
-      setError(err.message || "Failed to send reset email.");
+      setError(err.message || t("auth.errorResetSent"));
     } finally {
       setLoading(false);
     }
@@ -38,16 +40,16 @@ export default function ForgotPassword() {
   return (
     <PageWrapper>
       <AuthModal
-        title="Forgot Password"
-        description="Enter your email to receive a reset link"
-        buttonText={loading ? "Sending..." : "Send Reset Email"}
+        title={t("auth.forgotTitle")}
+        description={t("auth.forgotDesc")}
+        buttonText={loading ? t("auth.sending") : t("auth.sendResetBtn")}
         onClick={handleResetPassword}
         buttonDisabled={isInvalid || loading}
         bottomChildren={
           <div className="mt-4 flex items-center justify-center">
-            Back to{" "}
+            {t("auth.backTo")}{" "}
             <Link to="/auth/login" className="ml-4 text-blue-600 underline">
-              Login
+              {t("auth.loginLink")}
             </Link>
           </div>
         }
@@ -56,7 +58,7 @@ export default function ForgotPassword() {
           htmlFor="email"
           className="mb-2 block text-[1.125rem] font-semibold"
         >
-          Email
+          {t("auth.emailLabel")}
         </label>
         <InputField
           type="email"
@@ -64,7 +66,7 @@ export default function ForgotPassword() {
           id="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Enter your email"
+          placeholder={t("auth.emailPlaceholder")}
           error={error}
           classes="mb-6"
         />

@@ -1,9 +1,11 @@
 import { useSearchParams } from "react-router-dom";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
-const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const weekDaysKeys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
 export default function Calendar() {
+  const { t, i18n } = useTranslation();
   const [params, setParams] = useSearchParams();
   const [currentDate, setCurrentDate] = useState(new Date());
 
@@ -50,10 +52,7 @@ export default function Calendar() {
     a && b && a.toDateString() === b.toDateString();
 
   const isInRange = (date: Date) =>
-    startDate &&
-    endDate &&
-    date >= startDate &&
-    date <= endDate;
+    startDate && endDate && date >= startDate && date <= endDate;
 
   return (
     <div className="w-full max-w-md rounded-2xl bg-white p-4">
@@ -67,7 +66,7 @@ export default function Calendar() {
         </button>
 
         <h2 className="text-lg font-semibold">
-          {currentDate.toLocaleString("default", {
+          {currentDate.toLocaleString(i18n.language, {
             month: "long",
             year: "numeric",
           })}
@@ -83,8 +82,8 @@ export default function Calendar() {
 
       {/* Weekdays */}
       <div className="grid grid-cols-7 text-center text-sm text-gray-500">
-        {weekDays.map((d) => (
-          <div key={d}>{d}</div>
+        {weekDaysKeys.map((k) => (
+          <div key={k}>{t(`calendar.${k}`)}</div>
         ))}
       </div>
 
@@ -96,16 +95,14 @@ export default function Calendar() {
           const isStart = isSameDay(date, startDate);
           const isEnd = isSameDay(date, endDate);
           const inRange = isInRange(date);
-          const base = "flex h-10 items-center justify-center rounded-lg text-sm transition";
+          const base =
+            "flex h-10 items-center justify-center rounded-lg text-sm transition";
 
-          const normal =
-            "text-gray-700 hover:bg-gray-100";
+          const normal = "text-gray-700 hover:bg-gray-100";
 
-          const inRangeClasses =
-            "bg-blue-100 text-blue-800 hover:bg-blue-200";
+          const inRangeClasses = "bg-blue-100 text-blue-800 hover:bg-blue-200";
 
-          const selected =
-            "bg-blue-500 text-white hover:bg-blue-600";
+          const selected = "bg-blue-500 text-white hover:bg-blue-600";
 
           let stateClass = normal;
 
@@ -130,10 +127,7 @@ export default function Calendar() {
   );
 }
 
-
-
-const toParam = (date: Date) =>
-  toDateParam(date);
+const toParam = (date: Date) => toDateParam(date);
 
 const getMonthDays = (year: number, month: number) => {
   const firstDay = new Date(year, month, 1);
@@ -149,7 +143,6 @@ const getMonthDays = (year: number, month: number) => {
 
   return days;
 };
-
 
 const toDateParam = (date: Date) => {
   const y = date.getFullYear();

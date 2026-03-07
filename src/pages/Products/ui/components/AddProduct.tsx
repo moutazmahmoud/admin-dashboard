@@ -2,6 +2,7 @@ import { useState } from "react";
 import { addProduct } from "@/services/productService";
 import Button from "@/components/Button";
 import { XIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface AddProductsFormProps {
   setShowAddProductForm: React.Dispatch<React.SetStateAction<boolean>>;
@@ -9,6 +10,7 @@ interface AddProductsFormProps {
 }
 
 export default function AddProductForm(props: AddProductsFormProps) {
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [image, setImage] = useState<File | null>(null);
@@ -16,7 +18,7 @@ export default function AddProductForm(props: AddProductsFormProps) {
   const handleSubmit = async (e: any) => {
     e.preventDefault();
     await addProduct({ name, price: Number(price) }, image);
-    alert("Product added!");
+    alert(t("productsPage.productAdded"));
   };
 
   return (
@@ -25,15 +27,17 @@ export default function AddProductForm(props: AddProductsFormProps) {
         <button onClick={() => props.setShowAddProductForm(false)}>X</button>
 
         <div className="relative flex flex-col items-center justify-center rounded-lg bg-white px-8 py-12 text-center shadow-md">
-          <h2 className="mb-4 text-xl font-bold">Add Product</h2>
+          <h2 className="mb-4 text-xl font-bold">
+            {t("productsPage.addProduct")}
+          </h2>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4 py-6">
             <input
-              placeholder="Product name"
+              placeholder={t("productsPage.productName")}
               onChange={(e) => setName(e.target.value)}
             />
 
             <input
-              placeholder="Price"
+              placeholder={t("productsPage.price")}
               type="number"
               onChange={(e) => setPrice(e.target.value)}
             />
@@ -45,7 +49,7 @@ export default function AddProductForm(props: AddProductsFormProps) {
             />
 
             <Button type="submit" variant="primary" className="mt-4">
-              Add Product
+              {t("productsPage.addProduct")}
             </Button>
           </form>
 
