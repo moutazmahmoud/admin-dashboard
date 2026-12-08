@@ -16,9 +16,9 @@ export default function CategorySales({ days }: { days: number }) {
           <li key={r.category}>
             <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[13px]">
               <span className="font-medium text-ink-soft">{t(`categories.${r.category}`, r.category)}</span>
-              <span className="num text-ink">
+              <span className="num inline-flex items-baseline gap-1.5 text-ink">
                 {money(r.revenue, { compact: true })}
-                <span className="ms-1.5 text-ink-faint">{((r.revenue / total) * 100).toFixed(0)}%</span>
+                <span className="text-ink-faint">{((r.revenue / total) * 100).toFixed(0)}%</span>
               </span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-gray-100">
