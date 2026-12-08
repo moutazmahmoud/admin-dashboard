@@ -51,7 +51,7 @@ export default function UpdatePassword() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder={t("auth.passwordPlaceholder")}
           error={error}
-          classes="mb-6"
+          classes="mb-5"
         />
 
         {error && <p style={{ color: "red" }}>{error}</p>}

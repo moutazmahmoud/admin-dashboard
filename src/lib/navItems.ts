@@ -1,73 +1,49 @@
 // navItems.ts
-import DashboardIcon from "@/assets/icons/dashboard.svg?react";
-import ContactIcon from "@/assets/icons/contact.svg?react";
-import InvoiceIcon from "@/assets/icons/invoice.svg?react";
-import UIElementsIcon from "@/assets/icons/ui-elements.svg?react";
-import ProductsIcon from "@/assets/icons/products.svg?react";
-import FavoritesIcon from "@/assets/icons/favorites.svg?react";
-import AnalyticsIcon from "@/assets/icons/analytics.svg?react";
-import ProductStockIcon from "@/assets/icons/product-stock.svg?react";
-import OrderListsIcon from "@/assets/icons/order-list.svg?react";
-import TodosIcon from "@/assets/icons/todo.svg?react";
+import {
+  BarChart3,
+  Boxes,
+  CheckSquare,
+  LayoutDashboard,
+  Package,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
 
-export const navItems = [
+export type NavItemDef = {
+  to: string;
+  translationKey: string;
+  Icon: LucideIcon;
+  badge?: string;
+};
+
+export type NavGroup = { titleKey: string; items: NavItemDef[] };
+
+export const navGroups: NavGroup[] = [
   {
-    to: "/",
-    label: "Dashboard",
-    translationKey: "dashboard",
-    Icon: DashboardIcon,
+    titleKey: "nav.overview",
+    items: [
+      { to: "/", translationKey: "common.dashboard", Icon: LayoutDashboard },
+      { to: "/analytics", translationKey: "common.analytics", Icon: BarChart3 },
+    ],
   },
   {
-    to: "/products",
-    label: "Products",
-    translationKey: "products",
-    Icon: ProductsIcon,
+    titleKey: "nav.commerce",
+    items: [
+      { to: "/order-lists", translationKey: "common.orders", Icon: ShoppingBag },
+      { to: "/products", translationKey: "common.products", Icon: Package },
+      { to: "/product-stock", translationKey: "common.inventory", Icon: Boxes },
+    ],
   },
   {
-    to: "/favorites",
-    label: "Favorites",
-    translationKey: "favorites",
-    Icon: FavoritesIcon,
+    titleKey: "nav.workspace",
+    items: [{ to: "/todos", translationKey: "common.tasks", Icon: CheckSquare }],
   },
-  {
-    to: "/analytics",
-    label: "Analytics",
-    translationKey: "analytics",
-    Icon: AnalyticsIcon,
-  },
-  {
-    to: "/order-lists",
-    label: "Order Lists",
-    translationKey: "orderLists",
-    Icon: OrderListsIcon,
-  },
-  {
-    to: "/product-stock",
-    label: "Product Stock",
-    translationKey: "productStock",
-    Icon: ProductStockIcon,
-  },
-  { to: "/todos", label: "Todos", translationKey: "todos", Icon: TodosIcon },
 ];
 
-// Pages still being built. Add them to navItems once they have real content.
-export const upcomingNavItems = [
-  {
-    to: "/contact",
-    label: "Contact",
-    translationKey: "contact",
-    Icon: ContactIcon,
-  },
-  {
-    to: "/invoice",
-    label: "Invoice",
-    translationKey: "invoice",
-    Icon: InvoiceIcon,
-  },
-  {
-    to: "/ui-elements",
-    label: "UI Elements",
-    translationKey: "uiElements",
-    Icon: UIElementsIcon,
-  },
-];
+export const navItems = navGroups.flatMap((g) => g.items);
+
+/** Title key for the top bar, by path. */
+export const pageTitleKey = (pathname: string) => {
+  if (pathname.startsWith("/products/")) return "common.productDetails";
+  return navItems.find((i) => i.to === pathname)?.translationKey ?? "common.dashboard";
+};

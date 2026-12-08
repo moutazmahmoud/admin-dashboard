@@ -79,9 +79,9 @@ export default function Register() {
         onClick={handleRegister}
         buttonDisabled={loading || isFormInvalid}
         bottomChildren={
-          <div className="mt-4 flex items-center justify-center">
+          <div className="mt-6 flex items-center justify-center text-[13.5px] text-ink-muted">
             {t("auth.hasAccount")}
-            <Link to="/auth/login" className="ml-2 text-blue-600 underline">
+            <Link to="/auth/login" className="ms-1.5 font-semibold text-brand-600 hover:text-brand-700">
               {t("auth.loginLink")}
             </Link>
           </div>
@@ -89,7 +89,7 @@ export default function Register() {
       >
         <label
           htmlFor="email"
-          className="mb-2 block text-[1.125rem] font-semibold"
+          className="label-ui"
         >
           {t("auth.emailLabel")}
         </label>
@@ -104,11 +104,11 @@ export default function Register() {
           }}
           placeholder={t("auth.emailPlaceholder")}
           error={errors.email}
-          classes="mb-6"
+          classes="mb-5"
         />
         <label
           htmlFor="user-name"
-          className="mb-2 block text-[1.125rem] font-semibold"
+          className="label-ui"
         >
           {t("auth.userNameLabel")}
         </label>
@@ -124,16 +124,15 @@ export default function Register() {
           }}
           placeholder={t("auth.userNamePlaceholder")}
           error={errors.userName}
-          classes="mb-6"
+          classes="mb-5"
         />
-        <div className="mb-2 flex items-center justify-between">
+        <div className="mb-1.5 flex items-center justify-between">
           <label
             htmlFor="password"
-            className="block text-[1.125rem] font-semibold"
+            className="label-ui !mb-0"
           >
             {t("auth.passwordLabel")}
           </label>
-          <Link to="/auth/forgot-password">{t("auth.forgotPasswordLink")}</Link>
         </div>
         <InputField
           type="password"
@@ -147,7 +146,7 @@ export default function Register() {
           }}
           placeholder={t("auth.passwordPlaceholder")}
           error={errors.password}
-          classes="mb-6"
+          classes="mb-5"
         />
         <CheckboxWithLabel
           checked={terms}
@@ -156,10 +155,10 @@ export default function Register() {
           id="terms-checkbox"
         />
         {errors.terms && (
-          <p className="mt-4 text-sm text-red-500">{errors.terms}</p>
+          <p className="mb-3 text-[13px] text-rose-600">{errors.terms}</p>
         )}
         {generalError && (
-          <p className="mt-4 text-sm text-red-500">{generalError}</p>
+          <p className="mb-3 text-[13px] text-rose-600">{generalError}</p>
         )}
       </AuthModal>
     </PageWrapper>

@@ -1,7 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useModalStore } from "@/store/useModalStore";
-import Button from "@/components/Button";
 import { useTranslation } from "react-i18next";
 
 const backdropVariants = {
@@ -16,7 +15,7 @@ const modalVariants = {
 };
 
 const GlobalModal: React.FC = () => {
-  const { isOpen, title, content, confirmText, onConfirm, closeModal } =
+  const { isOpen, type, title, content, confirmText, onConfirm, closeModal } =
     useModalStore();
   const { t } = useTranslation();
 
@@ -24,7 +23,7 @@ const GlobalModal: React.FC = () => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-gray-900/40 p-4 backdrop-blur-[2px]"
           variants={backdropVariants}
           initial="hidden"
           animate="visible"
@@ -32,7 +31,7 @@ const GlobalModal: React.FC = () => {
           onClick={closeModal}
         >
           <motion.div
-            className="w-96 rounded-lg bg-white p-6 shadow-lg"
+            className="w-full max-w-[400px] rounded-2xl bg-white p-6 shadow-pop"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
@@ -40,22 +39,23 @@ const GlobalModal: React.FC = () => {
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
           >
-            {title && <h2 className="mb-4 text-lg font-bold">{title}</h2>}
-            <div className="mb-4">{content}</div>
+            {title && <h2 className="text-[17px] font-semibold text-ink">{title}</h2>}
+            <div className="mb-6 mt-1.5 text-[14px] text-ink-muted">{content}</div>
             <div className="flex justify-end gap-2">
-              <Button onClick={closeModal} variant="secondary">
+              <button onClick={closeModal} className="btn-secondary">
                 {t("common.cancel")}
-              </Button>
+              </button>
 
               {onConfirm && (
-                <Button
+                <button
+                  className={type === "logout" || type === "delete" ? "btn-ui bg-rose-600 text-white hover:bg-rose-700" : "btn-primary"}
                   onClick={() => {
                     onConfirm();
                     closeModal();
                   }}
                 >
                   {confirmText}
-                </Button>
+                </button>
               )}
             </div>
           </motion.div>

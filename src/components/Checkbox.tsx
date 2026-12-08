@@ -1,5 +1,5 @@
 import React from "react";
-import CheckMarkIcon from "@/assets/icons/checkmark.svg?react";
+import { Check } from "lucide-react";
 
 type CheckboxWithLabelProps = {
   checked: boolean;
@@ -8,34 +8,16 @@ type CheckboxWithLabelProps = {
   id?: string;
 };
 
-const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
-  checked,
-  onChange,
-  label,
-  id,
-}) => {
-  return (
-    <label
-      className="relative flex cursor-pointer items-center gap-[0.75rem]"
-      htmlFor={id}
-    >
-      <div className="relative h-6 w-6 rounded-[0.375rem] border-[1px] border-[#A3A3A3] peer-checked:border-blue-600">
-        <input
-          id={id}
-          type="checkbox"
-          checked={checked}
-          onChange={(e) => onChange(e.target.checked)}
-          className="peer absolute inset-0 opacity-0"
-        />
-        <div
-          className={`pointer-events-none absolute inset-0 flex h-6 w-6  items-center justify-center opacity-0 peer-checked:opacity-100`}
-        >
-          <CheckMarkIcon className=" h-3 w-3 text-white " />
-        </div>
-      </div>
-      {label && <span className="text-sm">{label}</span>}
-    </label>
-  );
-};
+const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({ checked, onChange, label, id }) => (
+  <label className="flex cursor-pointer items-center gap-2.5 text-[13.5px] text-ink-soft" htmlFor={id}>
+    <span className="relative inline-flex h-5 w-5 shrink-0">
+      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer absolute inset-0 cursor-pointer opacity-0" />
+      <span className="flex h-5 w-5 items-center justify-center rounded-md border border-[#D0D5DD] bg-white transition peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-focus-visible:ring-4 peer-focus-visible:ring-brand-100">
+        {checked && <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} />}
+      </span>
+    </span>
+    {label && <span>{label}</span>}
+  </label>
+);
 
 export default CheckboxWithLabel;

@@ -11,32 +11,20 @@ type InputFieldProps = {
   id?: string;
 };
 
-const InputField: React.FC<InputFieldProps> = ({
-  type = "text",
-  id,
-  name,
-  value,
-  placeholder,
-  onChange,
-  classes,
-  error,
-}) => {
-  return (
-    <div className={`${classes ? classes : ""}`}>
-      <input
-        type={type}
-        name={name}
-        id={id}
-        className={`w-full rounded-[0.5rem] border-[1px] border-solid border-[#D8D8D8] bg-[#F1F4F9] p-4 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-          error ? "border-red-500" : "border-gray-300"
-        } `}
-        placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-      />
-      {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
-    </div>
-  );
-};
+const InputField: React.FC<InputFieldProps> = ({ type = "text", id, name, value, placeholder, onChange, classes, error }) => (
+  <div className={classes ?? ""}>
+    <input
+      type={type}
+      name={name}
+      id={id}
+      className={`input-ui ${error ? "border-rose-400 focus:border-rose-400 focus:ring-rose-100" : ""}`}
+      placeholder={placeholder}
+      value={value}
+      onChange={onChange}
+      aria-invalid={!!error}
+    />
+    {error && <p className="mt-1.5 text-[12.5px] text-rose-600">{error}</p>}
+  </div>
+);
 
 export default InputField;

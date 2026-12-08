@@ -1,37 +1,42 @@
 // layouts/DashboardLayout.tsx
+import { Outlet, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 import Topbar from "@/components/Topbar";
-import Sidebar from "../components/Sidebar";
-import { Outlet } from "react-router-dom";
-import { useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import DemoBanner from "@/components/DemoBanner";
 import ProfileModal from "@/components/ProfileModal";
 
-interface DashboardLayoutProps {
-  user: any;
-}
+const KEY = "sidebar-expanded";
 
-const DashboardLayout = ({ user }: DashboardLayoutProps) => {
-  const [isSidebarExpanded, setIsSidebarExpanded] = useState(true);
+const DashboardLayout = () => {
+  const [expanded, setExpanded] = useState(() => localStorage.getItem(KEY) !== "false");
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
-  console.log(user);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    localStorage.setItem(KEY, String(expanded));
+  }, [expanded]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
-    <div className="flex h-screen">
-      <Sidebar isExpanded={isSidebarExpanded} />
-      <div className="flex-1">
-        <Topbar
-          onToggleSidebar={() => setIsSidebarExpanded((prev) => !prev)}
-          onOpenProfileModal={() => setIsProfileModalOpen(true)}
-        />
-        <div
-          className="h-full overflow-y-scroll bg-[#F5F6FA] p-8"
-          style={{ maxHeight: "calc(100vh - 5rem)" }}
-        >
+    <div className="flex min-h-screen bg-canvas">
+      <Sidebar
+        isExpanded={expanded}
+        onToggle={() => setExpanded((e) => !e)}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
+      />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <DemoBanner />
+        <Topbar onOpenMobileNav={() => setMobileOpen(true)} onOpenProfileModal={() => setIsProfileModalOpen(true)} />
+        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
-        </div>
-        {isProfileModalOpen && (
-          <ProfileModal onClose={() => setIsProfileModalOpen(false)} />
-        )}
+        </main>
       </div>
+      {isProfileModalOpen && <ProfileModal onClose={() => setIsProfileModalOpen(false)} />}
     </div>
   );
 };

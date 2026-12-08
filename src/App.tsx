@@ -4,16 +4,12 @@ import {
   Home,
   NoMatch,
   Products,
-  Favorites,
   OrderLists,
   Register,
   Login,
   ForgotPassword,
   ProductsStock,
   UpdatePassword,
-  Contact,
-  Invoice,
-  UIElements,
 } from "./pages";
 import DashboardLayout from "./layouts/DashboardLayout";
 import AuthLayout from "./layouts/AuthLayout";
@@ -27,7 +23,7 @@ import Analytics from "./pages/Analytics/ui/Page/Page";
 import { ProductDetails } from "./pages/ProductDetails";
 
 const App: FC = () => {
-  const { isAuthResolved, initAuthListener, user } = useAuthStore();
+  const { isAuthResolved, initAuthListener } = useAuthStore();
   const [showLoader, setShowLoader] = useState(true);
   const location = useLocation();
   // Initialize auth state once
@@ -61,18 +57,14 @@ const App: FC = () => {
             <Routes location={location}>
               {/* Protected dashboard */}
               <Route element={<ProtectedRoute />}>
-                <Route path="/" element={<DashboardLayout user={user} />}>
+                <Route path="/" element={<DashboardLayout />}>
                   <Route index element={<Home />} />
                   <Route path="products" element={<Products />} />
-                  <Route path="favorites" element={<Favorites />} />
                   <Route path="analytics" element={<Analytics />} />
                   <Route path="/products/:id" element={<ProductDetails />} />
                   <Route path="order-lists" element={<OrderLists />} />
                   <Route path="product-stock" element={<ProductsStock />} />
                   <Route path="todos" element={<Todos />} />
-                  <Route path="contact" element={<Contact />} />
-                  <Route path="invoice" element={<Invoice />} />
-                  <Route path="ui-elements" element={<UIElements />} />
                   <Route path="*" element={<NoMatch />} />
                 </Route>
               </Route>

@@ -46,9 +46,9 @@ export default function ForgotPassword() {
         onClick={handleResetPassword}
         buttonDisabled={isInvalid || loading}
         bottomChildren={
-          <div className="mt-4 flex items-center justify-center">
+          <div className="mt-6 flex items-center justify-center text-[13.5px] text-ink-muted">
             {t("auth.backTo")}{" "}
-            <Link to="/auth/login" className="ml-4 text-blue-600 underline">
+            <Link to="/auth/login" className="ms-1.5 font-semibold text-brand-600 hover:text-brand-700">
               {t("auth.loginLink")}
             </Link>
           </div>
@@ -56,7 +56,7 @@ export default function ForgotPassword() {
       >
         <label
           htmlFor="email"
-          className="mb-2 block text-[1.125rem] font-semibold"
+          className="label-ui"
         >
           {t("auth.emailLabel")}
         </label>
@@ -68,7 +68,7 @@ export default function ForgotPassword() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t("auth.emailPlaceholder")}
           error={error}
-          classes="mb-6"
+          classes="mb-5"
         />
         {message && <p className="mt-1 text-sm text-green-600">{message}</p>}
       </AuthModal>

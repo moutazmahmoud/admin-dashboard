@@ -1,5 +1,4 @@
 import React from "react";
-import Button from "@/components/Button";
 
 type AuthModalProps = {
   title?: string;
@@ -7,39 +6,39 @@ type AuthModalProps = {
   buttonText: string;
   onClick: () => void;
   children: React.ReactNode;
+  topChildren?: React.ReactNode;
   bottomChildren?: React.ReactNode;
   buttonDisabled?: boolean;
 };
 
+/** Shared frame for the sign-in / sign-up / reset forms. */
 const AuthModal = ({
   children,
   title,
   description,
   buttonText,
   onClick,
+  topChildren,
   bottomChildren,
   buttonDisabled,
-}: AuthModalProps) => {
-  return (
-    <div className="min-w-[39.375rem] rounded-3xl bg-white px-8 py-16">
-      {title && (
-        <h3 className="text-center text-[2rem] font-bold text-text">{title}</h3>
-      )}
-      {description && (
-        <p className="mt-4 text-center text-[1.125rem] font-semibold text-text/80 mb-10">
-          {description}
-        </p>
-      )}
+}: AuthModalProps) => (
+  <div>
+    {title && <h1 className="text-[28px] font-semibold tracking-tight text-ink">{title}</h1>}
+    {description && <p className="mb-8 mt-2 text-[14.5px] text-ink-muted">{description}</p>}
+    {topChildren}
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!buttonDisabled) onClick();
+      }}
+    >
       {children}
-
-      <div className="mt-4 px-8">
-        <Button onClick={onClick} className="w-full py-4 text-xl" disabled={buttonDisabled} >
-          {buttonText}
-        </Button>
-      </div>
-      {bottomChildren}
-    </div>
-  );
-};
+      <button type="submit" disabled={buttonDisabled} className="btn-primary mt-2 h-11 w-full">
+        {buttonText}
+      </button>
+    </form>
+    {bottomChildren}
+  </div>
+);
 
 export default AuthModal;
