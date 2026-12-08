@@ -2,6 +2,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, easeInOut, motion } from "framer-motion";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { cubicBezier } from "framer-motion";
 
 interface NavItemProps {
@@ -16,6 +17,8 @@ const NavItem = ({ to, onClick, label, Icon, isExpanded }: NavItemProps) => {
   const { pathname } = useLocation();
   const isActive = to ? pathname === to : false;
   const [hovered, setHovered] = useState(false);
+  const { i18n } = useTranslation();
+  const isRtl = i18n.dir() === "rtl";
 
   const commonClasses = `relative z-10 flex items-center p-3 text-[0.875rem] font-semibold transition-colors duration-200 ease-in-out ${
     isActive ? "fill-white text-white" : "fill-text text-text"
@@ -31,7 +34,8 @@ const NavItem = ({ to, onClick, label, Icon, isExpanded }: NavItemProps) => {
         animate={{
           opacity: isExpanded ? 1 : 0,
           width: isExpanded ? "123px" : "0px",
-          paddingLeft: isExpanded ? "16px" : "0px",
+          paddingLeft: isRtl ? 0 : isExpanded ? "16px" : "0px",
+          paddingRight: isRtl ? (isExpanded ? "16px" : "0px") : 0,
         }}
         transition={{ duration: 0.7, ease: easePunch }}
         className="overflow-hidden whitespace-nowrap"
@@ -47,11 +51,11 @@ const NavItem = ({ to, onClick, label, Icon, isExpanded }: NavItemProps) => {
         <motion.div
           key="tooltip"
           initial={{ opacity: 0, x: 0 }}
-          animate={{ opacity: 1, x: 24, y: "-50%" }}
-          exit={{ opacity: 0, x: -10 }}
+          animate={{ opacity: 1, x: isRtl ? -24 : 24, y: "-50%" }}
+          exit={{ opacity: 0, x: isRtl ? 10 : -10 }}
           transition={{ duration: 0.25, ease: "easeOut", delay: 0.3 }}
           className="
-          pointer-events-none absolute left-full 
+          pointer-events-none absolute start-full 
           top-1/2 -translate-y-1/2
           whitespace-nowrap rounded-md bg-black/70 px-3
           py-1 text-sm text-white shadow-lg

@@ -20,7 +20,8 @@ interface SidebarProps {
 const Sidebar = ({ isExpanded }: SidebarProps) => {
   const { logout } = useAuthStore((state) => state);
   const openModal = useModalStore((state) => state.openModal);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.dir() === "rtl";
 
   const handleLogout = () => {
     openModal({
@@ -52,7 +53,7 @@ const Sidebar = ({ isExpanded }: SidebarProps) => {
           alt="logo"
           className="h-10"
           animate={{
-            x: isExpanded ? 0 : 4,
+            x: isExpanded ? 0 : isRtl ? -4 : 4,
           }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
         />
@@ -73,7 +74,7 @@ const Sidebar = ({ isExpanded }: SidebarProps) => {
         {/* Background highlight */}
         {showIndicator && (
           <motion.div
-            className="absolute -left-[1.78125rem] right-0 top-0 z-0 h-[50px] w-[0.5625rem] rounded-[0.25rem] bg-primary"
+            className="absolute -start-[1.78125rem] top-0 z-0 h-[48px] w-[0.5625rem] rounded-[0.25rem] bg-primary"
             style={{ top: activeIndex * ITEM_HEIGHT }}
             layout
             layoutId="nav-active-indicator"
@@ -84,7 +85,12 @@ const Sidebar = ({ isExpanded }: SidebarProps) => {
           />
         )}
         {navItems.map((item) => (
-          <NavItem key={item.to} {...item} label={t(`common.${item.translationKey}`)} isExpanded={isExpanded} />
+          <NavItem
+            key={item.to}
+            {...item}
+            label={t(`common.${item.translationKey}`)}
+            isExpanded={isExpanded}
+          />
         ))}
         <div className="my-4 h-[1px] w-full bg-[#E8E8E8]"></div>
         <NavItem

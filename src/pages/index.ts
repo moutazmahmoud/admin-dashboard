@@ -8,6 +8,9 @@ import { Login } from "./Login";
 import { ForgotPassword } from "./ForgotPassword";
 import { ProductsStock } from "./ProductStock";
 import { UpdatePassword } from "./UpdatePassword";
+import { Contact } from "./Contact";
+import { Invoice } from "./Invoice";
+import { UIElements } from "./UIElements";
 
 export {
   Home,
@@ -20,4 +23,7 @@ export {
   ForgotPassword,
   ProductsStock,
   UpdatePassword,
+  Contact,
+  Invoice,
+  UIElements,
 };

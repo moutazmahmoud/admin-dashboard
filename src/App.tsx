@@ -11,6 +11,9 @@ import {
   ForgotPassword,
   ProductsStock,
   UpdatePassword,
+  Contact,
+  Invoice,
+  UIElements,
 } from "./pages";
 import DashboardLayout from "./layouts/DashboardLayout";
 import AuthLayout from "./layouts/AuthLayout";
@@ -67,6 +70,9 @@ const App: FC = () => {
                   <Route path="order-lists" element={<OrderLists />} />
                   <Route path="product-stock" element={<ProductsStock />} />
                   <Route path="todos" element={<Todos />} />
+                  <Route path="contact" element={<Contact />} />
+                  <Route path="invoice" element={<Invoice />} />
+                  <Route path="ui-elements" element={<UIElements />} />
                   <Route path="*" element={<NoMatch />} />
                 </Route>
               </Route>
