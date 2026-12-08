@@ -1,95 +1,122 @@
-# Admin Dashboard — React + TypeScript + Tailwind + Vite ✅
+<div align="center">
 
-A feature-rich admin dashboard built with **React**, **TypeScript**, **Tailwind CSS** and **Vite**. The project uses **Supabase** for authentication/data and lightweight local stores for state management.
+<img src="docs/cover.png" alt="Souqly, an e-commerce admin dashboard" width="100%" />
 
----
+# Souqly · E-commerce Admin Dashboard
 
-## Technologies
+A fast, bilingual admin panel for running an online store: orders, products, inventory and analytics in one place.
 
-- React + TypeScript
-- Vite
-- Tailwind CSS
-- Supabase (auth + data)
-- Lightweight local stores (Zustand-style)
-- Vanilla CSS for some components
+**[Live demo →](https://admin-dashboard-sigma-navy-63.vercel.app)** &nbsp;·&nbsp; Click **"Explore the live demo"** on the login page. No sign-up needed.
 
----
+![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?logo=chartdotjs&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase_Auth-3FCF8E?logo=supabase&logoColor=white)
 
-## Working features
-
-- **Authentication**: Sign up, sign in, forgot password and protected routes (Supabase-backed).
-- **Dashboard layout**: Responsive Sidebar, Topbar, PageWrapper and layouts for authenticated and auth pages.
-- **Product management**: Product grid, product cards, product details, add/edit product modal, rating component and banner slider.
-- **Orders & Inventory**: Order lists and Product stock pages (UI implemented).
-- **Todos**: CRUD UI with local API, typed store and components (composer, list, item).
-- **Favorites & Profile**: Favorites page, Profile dropdown and Profile modal.
-- **Global modal & notifications**: Reusable global modal system and notifications UI.
-- **Reusable UI system**: Button, Input, Checkbox, Select, Searchbar, Nav items and more.
+</div>
 
 ---
 
-## Quick start
+## Highlights
 
-1. Install dependencies:
+- **Every page works.** You can filter, sort, search, edit, export and change order status. None of it is mock UI.
+- **One consistent dataset.** A seeded store with 16 products, 140 customers and 180 days of orders feeds every page, so the dashboard, orders, inventory and analytics totals all agree.
+- **English and Arabic.** Full translations with a true right-to-left layout, mirrored charts and an Arabic typeface.
+- **Responsive.** Collapsible sidebar on desktop, drawer navigation and scrollable tables on mobile.
+- **Live demo mode.** Visitors explore with sample data. Their changes persist in their own browser and can be reset in one click.
+- **Real authentication.** Sign up, sign in, password reset and protected routes with Supabase.
 
-```powershell
+## Features
+
+| Page | What it does |
+| --- | --- |
+| **Dashboard** | KPI cards with sparklines and period-over-period change, a revenue chart against the previous period, sales by category, top products, order status mix, low-stock alerts and recent orders. Switch between 7, 30 and 90 days. |
+| **Orders** | Status tabs with counts, search, channel and date filters, sortable columns, pagination and CSV export. An order drawer shows progress steps, customer, items, VAT and totals, with actions to accept, ship, deliver or cancel. |
+| **Products** | Grid or table view, filters by category and stock, sorting, and an add/edit drawer with validation and a live margin preview. Products can be deleted after confirmation. |
+| **Product details** | 90-day sales KPIs, a units-per-day chart and recent orders that include the product. |
+| **Inventory** | Units and stock value, stock bars with the reorder point, *days of cover* based on recent sales velocity, quick ± adjustments and one-click restock. |
+| **Analytics** | Revenue vs. gross profit, revenue by channel, orders by weekday, top cities, automatic insights and a product performance table. Export to CSV or a PDF report. |
+| **Tasks** | A team to-do list with progress, filters, inline editing and animations. |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dashboard.png" alt="Dashboard" /><br/><sub><b>Dashboard</b></sub></td>
+    <td width="50%"><img src="docs/screenshots/analytics.png" alt="Analytics" /><br/><sub><b>Analytics</b></sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/orders.png" alt="Orders" /><br/><sub><b>Orders</b> with filters and status tabs</sub></td>
+    <td><img src="docs/screenshots/order-drawer.png" alt="Order drawer" /><br/><sub><b>Order details</b> with status actions</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/products.png" alt="Products" /><br/><sub><b>Products</b>, grid view</sub></td>
+    <td><img src="docs/screenshots/product-form.png" alt="Add product" /><br/><sub><b>Add / edit product</b> with validation</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/inventory.png" alt="Inventory" /><br/><sub><b>Inventory</b> with days of cover and restock</sub></td>
+    <td><img src="docs/screenshots/product-details.png" alt="Product details" /><br/><sub><b>Product details</b></sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dashboard-ar.png" alt="Arabic dashboard" /><br/><sub><b>Arabic, right-to-left</b></sub></td>
+    <td><img src="docs/screenshots/login.png" alt="Login" /><br/><sub><b>Login</b> with one-click demo</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile-dashboard.png" alt="Mobile dashboard" width="260" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-orders.png" alt="Mobile orders" width="260" />
+</p>
+
+## Tech stack
+
+- **React 18 + TypeScript**, built with **Vite**
+- **Tailwind CSS** with a small design system (tokens plus shared card, button, input, table and badge classes)
+- **Chart.js** via `react-chartjs-2`, with custom tooltips, a crosshair and RTL-aware axes
+- **Zustand** for state (auth, language, modals and demo edits, persisted to `localStorage`)
+- **i18next** for English and Arabic, with translations loaded on demand
+- **Supabase** for authentication
+- **Framer Motion**, **lucide-react**, **jsPDF**
+
+## Getting started
+
+```bash
 npm install
 ```
 
-2. Add environment variables (create a `.env` file in the project root):
+Create a `.env` file in the project root with your Supabase project values:
 
-- `VITE_SUPABASE_URL` — your Supabase project URL
-- `VITE_SUPABASE_ANON_KEY` — your Supabase anon key
-
-3. Run the dev server:
-
-```powershell
-npm run dev
+```bash
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY=your-publishable-key
 ```
 
-4. Build for production:
-
-```powershell
-npm run build
+```bash
+npm run dev       # start the dev server
+npm run build     # type-check and build for production
+npm run preview   # preview the production build
 ```
 
-5. Preview production build:
+## Project structure
 
-```powershell
-npm run preview
+```
+src/
+├─ components/     shell (Sidebar, Topbar, DemoBanner, modals)
+│  └─ ui/          shared UI: Drawer, Pagination, badges, Sparkline, …
+├─ pages/          Home, OrderLists, Products, ProductDetails, ProductStock,
+│                  Analytics, Todos, auth pages
+├─ layouts/        dashboard and auth layouts
+├─ lib/
+│  └─ storeData.ts seeded store dataset and metric helpers
+├─ store/          Zustand stores (auth, language, demo edits, …)
+├─ styles/         Tailwind layers and component classes
+└─ supabase/       Supabase client and auth helpers
+public/locales/    en and ar translation files
 ```
 
----
+## About
 
-## Project layout (high level)
-
-- `src/components` — Reusable UI components (Button, Input, Modals, Sidebar, Topbar)
-- `src/pages` — Feature pages (Products, Orders, Todos, Auth, etc.)
-- `src/layouts` — Auth and Dashboard layouts
-- `src/services` — API service layer
-- `src/store` — Local stores (auth, todos, modals, favorites)
-- `src/supabase` — Supabase client initialization
-- `src/types` — Domain types
-
----
-
-## Notes & TODOs ⚠️
-
-- **Testing:** No automated tests included yet — add Jest + React Testing Library for unit/integration tests.
-- **Linting & CI:** Add ESLint + Prettier and configure a CI workflow (GitHub Actions) for quality checks.
-- **Accessibility:** Audit components for ARIA attributes and keyboard navigation improvements.
-- **Performance:** Add route-based code-splitting (React.lazy + Suspense) and virtualize long lists where needed.
-- **Secrets:** Ensure keys & secrets are stored in environment variables and not committed.
-
----
-
-## Suggested CV bullets
-
-- Implemented Supabase authentication and protected routes in a React + TypeScript admin dashboard.
-- Built a modular dashboard layout with reusable UI components, global modal architecture, and product management UI (listing, details, add/edit).
-- Developed Todos CRUD feature with a typed local store and mock data utilities for development.
-
----
-
-Contributions, issues, or questions are welcome — open a PR or issue.
-
+Designed and built by **Moutaz Mahmoud**, a front-end developer focused on React, TypeScript and clean, usable interfaces.
