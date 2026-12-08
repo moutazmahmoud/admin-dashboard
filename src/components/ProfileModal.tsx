@@ -11,6 +11,7 @@ type Props = {
 export default function ProfileModal({ onClose }: Props) {
   const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
+  const isDemo = useAuthStore((state) => state.isDemo);
   const [loading, setLoading] = useState(false);
   const [displayName, setDisplayName] = useState(user?.displayName || "");
   const [password, setPassword] = useState("");
@@ -31,6 +32,13 @@ export default function ProfileModal({ onClose }: Props) {
   const handleSave = async () => {
     try {
       setLoading(true);
+      if (isDemo && user) {
+        // Demo: update locally only (avatar preview kept for this session).
+        useAuthStore.setState({ user: { ...user, displayName, avatarUrl: previewUrl ?? user.avatarUrl } });
+        alert(t("profile.profileUpdated"));
+        onClose();
+        return;
+      }
       await updateProfile({
         displayName,
         avatarFile: avatarFile || undefined,

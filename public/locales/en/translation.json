@@ -99,7 +99,10 @@
     "successResetSent": "Password reset email sent successfully.",
     "errorResetSent": "Failed to send reset email.",
     "successPasswordUpdate": "Password updated successfully",
-    "errorPasswordUpdate": "Failed to update password"
+    "errorPasswordUpdate": "Failed to update password",
+    "or": "or",
+    "tryDemo": "Try the live demo",
+    "tryDemoHint": "No sign-up needed. Explore with sample data."
   },
   "dashboard": {
     "totalUsers": "Total Users",
@@ -215,6 +218,6 @@
     "delete": "Delete"
   },
   "productStock": {
-    "title": "ProductsStock"
+    "title": "Product Stock"
   }
 }

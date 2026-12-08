@@ -12,6 +12,7 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function Login() {
   const { t } = useTranslation();
   const setUser = useAuthStore((state) => state.setUser);
+  const loginDemo = useAuthStore((state) => state.loginDemo);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -53,6 +54,11 @@ export default function Login() {
     }
   };
 
+  const handleDemo = () => {
+    loginDemo();
+    navigate("/");
+  };
+
   return (
     <PageWrapper>
       <AuthModal
@@ -62,12 +68,29 @@ export default function Login() {
         onClick={handleLogin}
         buttonDisabled={loading || isFormInvalid}
         bottomChildren={
-          <div className="mt-4 flex items-center justify-center">
-            {t("auth.noAccount")}
-            <Link to="/auth/register" className="ml-2 text-blue-600 underline">
-              {t("auth.signUp")}
-            </Link>
-          </div>
+          <>
+            <div className="my-5 flex items-center gap-3 text-sm text-gray-400">
+              <span className="h-px flex-1 bg-gray-200" />
+              {t("auth.or")}
+              <span className="h-px flex-1 bg-gray-200" />
+            </div>
+            <button
+              type="button"
+              onClick={handleDemo}
+              className="w-full rounded-lg border-2 border-[#4880FF] py-3 font-bold text-[#4880FF] transition hover:bg-[#4880FF] hover:text-white"
+            >
+              {t("auth.tryDemo")}
+            </button>
+            <p className="mt-2 text-center text-xs text-gray-500">
+              {t("auth.tryDemoHint")}
+            </p>
+            <div className="mt-4 flex items-center justify-center">
+              {t("auth.noAccount")}
+              <Link to="/auth/register" className="ml-2 text-blue-600 underline">
+                {t("auth.signUp")}
+              </Link>
+            </div>
+          </>
         }
       >
         <label

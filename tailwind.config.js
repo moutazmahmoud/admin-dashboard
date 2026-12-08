@@ -1,3 +1,5 @@
+import daisyui from "daisyui";
+
 /** @type {import('tailwindcss').Config} */
 
 const spacing = {
@@ -21,6 +23,7 @@ const spacing = {
 };
 
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
@@ -38,5 +41,7 @@ export default {
       },
     },
   },
-  plugins: [require("daisyui")],
+  plugins: [daisyui],
+  // The UI is designed for a light background only; stop daisyUI from switching to its dark theme on dark-mode systems.
+  daisyui: { themes: ["light"], darkTheme: "light" },
 };

@@ -99,7 +99,10 @@
     "successResetSent": "تم إرسال البريد الإلكتروني لإعادة تعيين كلمة المرور بنجاح.",
     "errorResetSent": "فشل إرسال بريد إعادة التعيين.",
     "successPasswordUpdate": "تم تحديث كلمة المرور بنجاح",
-    "errorPasswordUpdate": "فشل في تحديث كلمة المرور"
+    "errorPasswordUpdate": "فشل في تحديث كلمة المرور",
+    "or": "أو",
+    "tryDemo": "جرّب النسخة التجريبية",
+    "tryDemoHint": "بدون تسجيل. استكشف اللوحة ببيانات تجريبية."
   },
   "dashboard": {
     "totalUsers": "إجمالي المستخدمين",
